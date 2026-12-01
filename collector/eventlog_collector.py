@@ -37,8 +37,8 @@ try {
     $log = Get-WinEvent -ListLog $request.channel -ErrorAction Stop
     $filter = @{
         LogName = [string]$request.channel
-        StartTime = [DateTimeOffset]::Parse($request.start_time).UtcDateTime
-        EndTime = [DateTimeOffset]::Parse($request.end_time).UtcDateTime
+        StartTime = [DateTimeOffset]::Parse($request.start_time).LocalDateTime
+        EndTime = [DateTimeOffset]::Parse($request.end_time).LocalDateTime
     }
     if (@($request.event_ids).Count -gt 0) {
         $filter['Id'] = [int[]]$request.event_ids
@@ -170,6 +170,9 @@ def parse_event_xml(xml_text: str, source: str) -> dict:
         "event_id": int(event_id),
         "record_id": int(record_id) if record_id else None,
         "time_created": time_created,
+        "time_created_local": parsed_time.astimezone(
+            timezone(timedelta(hours=7))
+        ).isoformat(),
         "computer": system.findtext("e:Computer", namespaces=EVENT_NAMESPACE),
         "level": system.findtext("e:Level", namespaces=EVENT_NAMESPACE),
         "version": system.findtext("e:Version", namespaces=EVENT_NAMESPACE),
