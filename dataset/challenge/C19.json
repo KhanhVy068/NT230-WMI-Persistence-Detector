@@ -1,0 +1,29 @@
+{
+  "subscription_id": "C19",
+  "computer": "LAB-A",
+  "namespace": "root\\subscription",
+  "filter": {
+    "name": "WatchC19",
+    "query": "SELECT * FROM Win32_ComputerShutdownEvent",
+    "query_language": "WQL",
+    "event_namespace": "root\\cimv2",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:__EventFilter.Name=\"WatchC19\""
+  },
+  "consumer": {
+    "name": "AuditC19",
+    "type": "CommandLineEventConsumer",
+    "creator_sid": "S-1-5-18",
+    "command_line": "powershell.exe -WindowStyle Hidden",
+    "path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC19\""
+  },
+  "binding": {
+    "filter": "WatchC19",
+    "consumer": "AuditC19",
+    "creator_sid": "S-1-5-18",
+    "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC19\"",
+    "consumer_path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC19\""
+  },
+  "resolution_status": "complete",
+  "missing_objects": []
+}

@@ -1,0 +1,29 @@
+{
+  "subscription_id": "C20",
+  "computer": "LAB-A",
+  "namespace": "root\\subscription",
+  "filter": {
+    "name": "WatchC20",
+    "query": "SELECT * FROM Win32_ComputerShutdownEvent",
+    "query_language": "WQL",
+    "event_namespace": "root\\cimv2",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:__EventFilter.Name=\"WatchC20\""
+  },
+  "consumer": {
+    "name": "AuditC20",
+    "type": "CommandLineEventConsumer",
+    "creator_sid": "S-1-5-18",
+    "command_line": "C:\\Users\\Lab\\Downloads\\sample.invalid",
+    "path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC20\""
+  },
+  "binding": {
+    "filter": "WatchC20",
+    "consumer": "AuditC20",
+    "creator_sid": "S-1-5-18",
+    "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC20\"",
+    "consumer_path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC20\""
+  },
+  "resolution_status": "complete",
+  "missing_objects": []
+}

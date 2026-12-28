@@ -1,0 +1,29 @@
+{
+  "subscription_id": "C22",
+  "computer": "LAB-A",
+  "namespace": "root\\subscription",
+  "filter": {
+    "name": "WatchC22",
+    "query": "SELECT * FROM Win32_ComputerShutdownEvent",
+    "query_language": "WQL",
+    "event_namespace": "root\\cimv2",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:__EventFilter.Name=\"WatchC22\""
+  },
+  "consumer": {
+    "name": "AuditC22",
+    "type": "CommandLineEventConsumer",
+    "creator_sid": "S-1-5-18",
+    "command_line": "echo -EncodedCommand",
+    "path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC22\""
+  },
+  "binding": {
+    "filter": "WatchC22",
+    "consumer": "AuditC22",
+    "creator_sid": "S-1-5-18",
+    "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC22\"",
+    "consumer_path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC22\""
+  },
+  "resolution_status": "complete",
+  "missing_objects": []
+}

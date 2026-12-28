@@ -1,0 +1,30 @@
+{
+  "subscription_id": "C21",
+  "computer": "LAB-A",
+  "namespace": "root\\subscription",
+  "filter": {
+    "name": "WatchC21",
+    "query": "SELECT * FROM Win32_ComputerShutdownEvent",
+    "query_language": "WQL",
+    "event_namespace": "root\\cimv2",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:__EventFilter.Name=\"WatchC21\""
+  },
+  "consumer": {
+    "name": "AuditC21",
+    "type": "ActiveScriptEventConsumer",
+    "creator_sid": "S-1-5-18",
+    "scripting_engine": "VBScript",
+    "script_text": "[INVALID FIXTURE]\nSet obj = CreateObject(\"WScript.Shell\")\nobj.Run \"cmd.exe\"",
+    "path": "root\\subscription:ActiveScriptEventConsumer.Name=\"AuditC21\""
+  },
+  "binding": {
+    "filter": "WatchC21",
+    "consumer": "AuditC21",
+    "creator_sid": "S-1-5-18",
+    "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC21\"",
+    "consumer_path": "root\\subscription:ActiveScriptEventConsumer.Name=\"AuditC21\""
+  },
+  "resolution_status": "complete",
+  "missing_objects": []
+}
