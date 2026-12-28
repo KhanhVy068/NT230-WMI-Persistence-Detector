@@ -1,0 +1,26 @@
+{
+  "subscription_id": "C06",
+  "computer": "LAB-A",
+  "namespace": "root\\subscription",
+  "filter": {
+    "name": "WatchC06",
+    "query": "SELECT * FROM Win32_ComputerShutdownEvent",
+    "query_language": "WQL",
+    "event_namespace": "root\\cimv2",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:__EventFilter.Name=\"WatchC06\""
+  },
+  "consumer": {
+    "name": "AuditC06",
+    "type": "LogFileEventConsumer",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:LogFileEventConsumer.Name=\"AuditC06\""
+  },
+  "binding": {
+    "filter": "WatchC06",
+    "consumer": "AuditC06",
+    "creator_sid": "S-1-5-18",
+    "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC06\"",
+    "consumer_path": "root\\subscription:LogFileEventConsumer.Name=\"AuditC06\""
+  }
+}

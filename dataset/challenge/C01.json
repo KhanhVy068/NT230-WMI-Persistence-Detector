@@ -1,0 +1,27 @@
+{
+  "subscription_id": "C01",
+  "computer": "LAB-A",
+  "namespace": "root\\vendor",
+  "filter": {
+    "name": "WatchC01",
+    "query": "SELECT * FROM Win32_ComputerShutdownEvent",
+    "query_language": "WQL",
+    "event_namespace": "root\\cimv2",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\vendor:__EventFilter.Name=\"WatchC01\""
+  },
+  "consumer": {
+    "name": "AuditC01",
+    "type": "CommandLineEventConsumer",
+    "creator_sid": "S-1-5-18",
+    "command_line": "audit.invalid",
+    "path": "root\\vendor:CommandLineEventConsumer.Name=\"AuditC01\""
+  },
+  "binding": {
+    "filter": "WatchC01",
+    "consumer": "AuditC01",
+    "creator_sid": "S-1-5-18",
+    "filter_path": "root\\vendor:__EventFilter.Name=\"WatchC01\"",
+    "consumer_path": "root\\vendor:CommandLineEventConsumer.Name=\"AuditC01\""
+  }
+}

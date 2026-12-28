@@ -1,9 +1,10 @@
-"""Rule detection thuần văn bản cho TV3, Mốc 4 R01-R04.
+"""Rule detection thuần văn bản cho TV3, Mốc 4 R01-R09.
 
 Các hàm trong module này không thực thi hoặc giải mã command/script nhận từ
 dữ liệu thu thập.
 """
 
+from .context import SCOPE, evaluate_context
 import ntpath
 import re
 import shlex
@@ -14,7 +15,7 @@ R01 = "R01"
 R02 = "R02"
 R03 = "R03"
 R04 = "R04"
-ENABLED_RULE_IDS = (R01, R02, R03, R04)
+ENABLED_RULE_IDS = (R01, R02, R03, R04, *SCOPE)
 NOT_IMPLEMENTED_RULE_IDS = ()
 
 R01_REASON = (
@@ -894,14 +895,15 @@ def not_implemented_result(rule_id: str) -> Dict[str, Any]:
     )
 
 
-def evaluate_subscription(subscription: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
-    """Trả kết quả toàn bộ rule theo thứ tự cố định, hiện đánh giá R01-R04."""
+def evaluate_subscription(subscription: Dict[str, Any], index=None, policy=None) -> Dict[str, Dict[str, Any]]:
+    """Trả kết quả toàn bộ rule theo thứ tự cố định, hiện đánh giá R01-R09."""
     results = {
         R01: evaluate_r01(subscription),
         R02: evaluate_r02(subscription),
         R03: evaluate_r03(subscription),
         R04: evaluate_r04(subscription),
     }
+    evaluate_context(subscription, results, _result, index, policy)
     for rule_id in NOT_IMPLEMENTED_RULE_IDS:
         results[rule_id] = not_implemented_result(rule_id)
     return results

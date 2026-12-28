@@ -1,4 +1,4 @@
-"""Engine TV3 Mốc 4: nhận bundle Normalizer và tạo report R01-R04."""
+"""Engine TV3 Mốc 4: nhận bundle Normalizer và tạo report R01-R09."""
 
 import argparse
 import copy
@@ -12,12 +12,14 @@ from typing import Any, Dict, List
 from collector.normalizer import load_json
 
 from .alert_generator import generate_alert
+from .context import SCOPE, telemetry, relationship
 from .rules import ENABLED_RULE_IDS, NOT_IMPLEMENTED_RULE_IDS, evaluate_subscription
 
 
-REPORT_FORMAT_VERSION = "1.0"
+REPORT_FORMAT_VERSION = "1.1"
 
 RULE_SCOPE = {
+    **SCOPE,
     "R01": {
         "supported_execution_form": "PowerShell được gọi trực tiếp ở consumer.command_line với tham số đầy đủ -EncodedCommand trước -Command, -File hoặc --%.",
         "not_analyzed_execution_forms": [
@@ -75,6 +77,20 @@ RULE_SCOPE = {
 }
 
 
+for rule_id, name, inputs, fp in [
+    ("R01", "PowerShell EncodedCommand", ["consumer.command_line"], "Tự động hóa dùng mã hóa"),
+    ("R02", "PowerShell Hidden", ["consumer.command_line"], "Bảo trì chạy nền"),
+    ("R03", "Đường dẫn thực thi", ["consumer.command_line", "consumer.executable_path",
+                                 "consumer.script_file_name"], "Trình cài đặt tạm"),
+    ("R04", "VBScript gọi shell", ["consumer.script_text", "consumer.scripting_engine"], "Đăng nhập nội bộ"),
+]:
+    scope = RULE_SCOPE[rule_id]
+    scope.update(name=name, inputs=inputs, severity="medium", false_positive=fp,
+                 description=scope.get("supported_execution_form") or scope.get("conclusion_limit")
+                 or "Biến WScript.Shell gọi Run hoặc Exec với shell tĩnh.",
+                 limitations=scope["not_analyzed_execution_forms"])
+
+
 def _validate_normalized_bundle(normalized_bundle: Any) -> Dict[str, Any]:
     """Xác nhận hợp đồng đầu vào là bundle do normalize_data() trả về."""
     if not isinstance(normalized_bundle, dict):
@@ -101,7 +117,7 @@ def _validate_normalized_bundle(normalized_bundle: Any) -> Dict[str, Any]:
 
 def _data_status(subscription: Dict[str, Any], rule_results: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     """Cho biết thiếu dữ liệu có ảnh hưởng đến phân tích từng Subscription."""
-    unavailable = []
+    unavailable = ["binding/fields"] if subscription.get("data_quality") == "partial" else []
     if subscription.get("resolution_status") != "complete":
         unavailable.extend(subscription.get("missing_objects", []))
     consumer = subscription.get("consumer")
@@ -137,11 +153,11 @@ def _unanalysed_forms(
     return forms
 
 
-def analyze_subscription(subscription: Dict[str, Any]) -> Dict[str, Any]:
+def analyze_subscription(subscription: Dict[str, Any], index=None, policy=None) -> Dict[str, Any]:
     """Phân tích một Subscription chuẩn hóa mà không làm thay đổi đầu vào."""
     if not isinstance(subscription, dict):
         raise ValueError("Subscription chuẩn hóa phải là đối tượng")
-    rule_results = evaluate_subscription(subscription)
+    rule_results = evaluate_subscription(subscription, index, policy)
     completeness = _data_status(subscription, rule_results)
     matched_rule_ids = [
         rule_id for rule_id in ENABLED_RULE_IDS
@@ -154,6 +170,13 @@ def analyze_subscription(subscription: Dict[str, Any]) -> Dict[str, Any]:
         "resolution_status": subscription.get("resolution_status"),
         "data_status": completeness["data_status"],
         "unavailable_fields": completeness["unavailable_fields"],
+        "binding_observed": any((subscription.get("binding") or {}).get(k) for k in (
+            "identity", "path", "consumer", "filter", "filter_identity", "consumer_identity",
+            "filter_path", "consumer_path")),
+        "relationship_issue": relationship(subscription.get("filter"), subscription.get("consumer"),
+                                             subscription.get("binding")),
+        "risk_detected": bool(matched_rule_ids),
+        "execution_status": "unconfirmed",
         "matched_rule_ids": matched_rule_ids,
         "rule_results": rule_results,
         "unanalysed_forms": _unanalysed_forms(subscription, rule_results),
@@ -177,26 +200,25 @@ def _summary(analyses: List[Dict[str, Any]], alerts: List[Dict[str, Any]]) -> Di
         "incomplete_subscriptions": sum(
             analysis["data_status"] == "incomplete" for analysis in analyses
         ),
-        "r01_status_counts": rule_status_counts["R01"],
-        "r02_status_counts": rule_status_counts["R02"],
-        "r03_status_counts": rule_status_counts["R03"],
-        "r04_status_counts": rule_status_counts["R04"],
+        **{k.lower() + "_status_counts": v for k, v in rule_status_counts.items()},
     }
 
 
-def analyze_normalized(normalized_bundle: Dict[str, Any]) -> Dict[str, Any]:
+def analyze_normalized(normalized_bundle: Dict[str, Any], policy=None) -> Dict[str, Any]:
     """API TV4: phân tích bundle đúng định dạng normalize_data() trả về.
 
-    Mốc 4 bật R01-R04. Mỗi rule chỉ kết luận trong phạm vi ``rule_scope``.
+    Mốc 4 bật R01-R09. Mỗi rule chỉ kết luận trong phạm vi ``rule_scope``.
     """
     bundle = _validate_normalized_bundle(normalized_bundle)
-    analyses = [analyze_subscription(subscription) for subscription in bundle["subscriptions"]]
+    index = telemetry(bundle)
+    analyses = [analyze_subscription(subscription, index, policy) for subscription in bundle["subscriptions"]]
     alerts = []
     for subscription, analysis in zip(bundle["subscriptions"], analyses):
         for rule_id in analysis["matched_rule_ids"]:
-            alerts.append(generate_alert(
-                subscription, analysis["rule_results"][rule_id], analysis["data_status"],
-            ))
+            alert = generate_alert(subscription, analysis["rule_results"][rule_id], analysis["data_status"])
+            alert["rule_name"] = RULE_SCOPE[rule_id]["name"]
+            alert["input_fields"] = RULE_SCOPE[rule_id]["inputs"].copy()
+            alerts.append(alert)
     detector_status = "partial" if (
         bundle["normalization_status"] == "partial" or
         any(analysis["data_status"] == "incomplete" for analysis in analyses)
@@ -268,4 +290,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     raise SystemExit(main())

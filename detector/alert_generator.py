@@ -27,6 +27,7 @@ def generate_alert(
         raise ValueError("Chỉ có thể tạo Alert cho rule đã matched")
     rule_id = rule_result["rule_id"]
     return {
+        "format_version": "1.1",
         "alert_id": _alert_identity(subscription, rule_id),
         "rule_id": rule_id,
         "subscription_id": subscription.get("subscription_id"),
@@ -36,4 +37,5 @@ def generate_alert(
         "reason": rule_result["reason"],
         "evidence": rule_result["evidence"],
         "data_status": data_status,
+        "data_quality": subscription.get("data_quality") or data_status,
     }

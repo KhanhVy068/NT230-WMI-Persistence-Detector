@@ -24,7 +24,5 @@
     "creator_sid": "S-1-5-18",
     "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC23\"",
     "consumer_path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC23\""
-  },
-  "resolution_status": "complete",
-  "missing_objects": []
+  }
 }

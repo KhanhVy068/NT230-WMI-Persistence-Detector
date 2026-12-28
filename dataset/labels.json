@@ -25,8 +25,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S001",
     "label_reason": "Đường dẫn chương trình nằm trong Users Public",
-    "evidence_reference": "suspicious/sample_s001.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s001.json"
   },
   "S002": {
     "label": "suspicious",
@@ -54,8 +53,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S002",
     "label_reason": "PowerShell đọc script từ AppData",
-    "evidence_reference": "suspicious/sample_s002.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s002.json"
   },
   "S003": {
     "label": "suspicious",
@@ -85,8 +83,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S003",
     "label_reason": "Consumer kết hợp đường dẫn script trong Temp và cửa sổ ẩn",
-    "evidence_reference": "suspicious/sample_s003.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s003.json"
   },
   "S004": {
     "label": "benign",
@@ -108,8 +105,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S004",
     "label_reason": "PowerShell đọc thời gian hệ thống",
-    "evidence_reference": "benign/sample_s004.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s004.json"
   },
   "S005": {
     "label": "benign",
@@ -133,8 +129,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S005",
     "label_reason": "VBScript xử lý chuỗi trong bộ nhớ",
-    "evidence_reference": "benign/sample_s005.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s005.json"
   },
   "S006": {
     "label": "suspicious",
@@ -162,8 +157,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S006",
     "label_reason": "Cscript thực thi script trong Downloads",
-    "evidence_reference": "suspicious/sample_s006.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s006.json"
   },
   "S007": {
     "label": "suspicious",
@@ -189,8 +183,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S007",
     "label_reason": "Biến thể chữ hoa/thường và khoảng trắng của tham số chạy ẩn",
-    "evidence_reference": "suspicious/sample_s007.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s007.json"
   },
   "S008": {
     "label": "suspicious",
@@ -216,8 +209,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S008",
     "label_reason": "PowerShell yêu cầu kiểu cửa sổ ẩn",
-    "evidence_reference": "suspicious/sample_s008.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s008.json"
   },
   "S009": {
     "label": "suspicious",
@@ -241,10 +233,10 @@
     "action_observed": null,
     "prerequisites": [],
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
+    "decoded_command": "Write-Output 'Lab check'",
     "sample_id": "S009",
     "label_reason": "PowerShell truyền lệnh qua Base64 UTF-16LE",
-    "evidence_reference": "suspicious/sample_s009.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s009.json"
   },
   "S010": {
     "label": "benign",
@@ -266,10 +258,11 @@
       "Thư mục log tồn tại và có quyền ghi."
     ],
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
+    "relationship_note": "Hai mẫu thuộc nhóm log_process dùng chung một filter_path và có hai consumer_path khác nhau.",
+    "normalizer_note": "Normalizer hiện tại giữ thuộc tính đặc thù của loại Consumer này trong raw.consumer; Detector cần đọc tại đó nếu phân tích các thuộc tính này.",
     "sample_id": "S010",
     "label_reason": "Binding thứ hai dùng chung Filter kiểm toán tiến trình",
-    "evidence_reference": "benign/sample_s010.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s010.json"
   },
   "S011": {
     "label": "benign",
@@ -291,10 +284,10 @@
       "Nguồn Event Log D12LabAudit được đăng ký phù hợp."
     ],
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
+    "normalizer_note": "Normalizer hiện tại giữ thuộc tính đặc thù của loại Consumer này trong raw.consumer; Detector cần đọc tại đó nếu phân tích các thuộc tính này.",
     "sample_id": "S011",
     "label_reason": "Ghi sự kiện kiểm toán tiến trình vào Event Log",
-    "evidence_reference": "benign/sample_s011.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s011.json"
   },
   "S012": {
     "label": "benign",
@@ -316,10 +309,11 @@
       "Thư mục C:\\D12Lab\\logs tồn tại và tài khoản thực thi có quyền ghi."
     ],
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
+    "relationship_note": "Hai mẫu thuộc nhóm log_process dùng chung một filter_path và có hai consumer_path khác nhau.",
+    "normalizer_note": "Normalizer hiện tại giữ thuộc tính đặc thù của loại Consumer này trong raw.consumer; Detector cần đọc tại đó nếu phân tích các thuộc tính này.",
     "sample_id": "S012",
     "label_reason": "Ghi nhận notepad khởi động vào file log",
-    "evidence_reference": "benign/sample_s012.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s012.json"
   },
   "S013": {
     "label": "benign",
@@ -343,8 +337,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S013",
     "label_reason": "PowerShell đọc trạng thái dịch vụ",
-    "evidence_reference": "benign/sample_s013.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s013.json"
   },
   "S014": {
     "label": "benign",
@@ -366,8 +359,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S014",
     "label_reason": "Lệnh cmd hiển thị thông báo kiểm tra",
-    "evidence_reference": "benign/sample_s014.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s014.json"
   },
   "S015": {
     "label": "benign",
@@ -389,8 +381,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S015",
     "label_reason": "PowerShell hiển thị thông báo kiểm tra",
-    "evidence_reference": "benign/sample_s015.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s015.json"
   },
   "S016": {
     "label": "suspicious",
@@ -414,10 +405,10 @@
     "action_observed": null,
     "prerequisites": [],
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
+    "decoded_command": "Get-Date",
     "sample_id": "S016",
     "label_reason": "PowerShell truyền lệnh qua Base64 UTF-16LE",
-    "evidence_reference": "suspicious/sample_s016.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s016.json"
   },
   "S017": {
     "label": "benign",
@@ -441,8 +432,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S017",
     "label_reason": "VBScript tính toán trong bộ nhớ",
-    "evidence_reference": "benign/sample_s017.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s017.json"
   },
   "S018": {
     "label": "benign",
@@ -465,10 +455,10 @@
       "Dịch vụ Spooler tồn tại."
     ],
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
+    "normalizer_note": "Normalizer hiện tại giữ thuộc tính đặc thù của loại Consumer này trong raw.consumer; Detector cần đọc tại đó nếu phân tích các thuộc tính này.",
     "sample_id": "S018",
     "label_reason": "Ghi sự kiện thay đổi dịch vụ vào Event Log",
-    "evidence_reference": "benign/sample_s018.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s018.json"
   },
   "S019": {
     "label": "suspicious",
@@ -496,8 +486,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S019",
     "label_reason": "ActiveScript khởi chạy cmd để hiển thị thông báo",
-    "evidence_reference": "suspicious/sample_s019.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s019.json"
   },
   "S020": {
     "label": "benign",
@@ -520,10 +509,10 @@
       "Thư mục log tồn tại và có quyền ghi."
     ],
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
+    "normalizer_note": "Normalizer hiện tại giữ thuộc tính đặc thù của loại Consumer này trong raw.consumer; Detector cần đọc tại đó nếu phân tích các thuộc tính này.",
     "sample_id": "S020",
     "label_reason": "Ghi nhận dịch vụ Spooler thay đổi trạng thái",
-    "evidence_reference": "benign/sample_s020.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s020.json"
   },
   "S021": {
     "label": "suspicious",
@@ -551,8 +540,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S021",
     "label_reason": "Thực thi file batch từ thư mục Temp qua cmd",
-    "evidence_reference": "suspicious/sample_s021.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s021.json"
   },
   "S022": {
     "label": "benign",
@@ -574,8 +562,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S022",
     "label_reason": "Đọc tài khoản của tiến trình thực thi",
-    "evidence_reference": "benign/sample_s022.json",
-    "related_scenario_group": null
+    "evidence_reference": "benign/sample_s022.json"
   },
   "S023": {
     "label": "suspicious",
@@ -604,8 +591,7 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S023",
     "label_reason": "ActiveScript tham chiếu file script trong Temp",
-    "evidence_reference": "suspicious/sample_s023.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s023.json"
   },
   "S024": {
     "label": "suspicious",
@@ -633,198 +619,323 @@
     "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "S024",
     "label_reason": "ActiveScript khởi chạy PowerShell đọc thời gian",
-    "evidence_reference": "suspicious/sample_s024.json",
-    "related_scenario_group": null
+    "evidence_reference": "suspicious/sample_s024.json"
+  },
+  "C01": {
+    "sample_id": "C01",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [
+      "R05"
+    ],
+    "label_reason": "Namespace nhà cung cấp và lệnh chưa được phê duyệt",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C01.json",
+    "evidence_reference": "challenge/C01.json"
+  },
+  "C02": {
+    "sample_id": "C02",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Cùng namespace nhà cung cấp, chỉ ghi log",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C02.json",
+    "evidence_reference": "challenge/C02.json"
+  },
+  "C03": {
+    "sample_id": "C03",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [
+      "R06"
+    ],
+    "label_reason": "Theo dõi thay đổi instance mỗi hai giây, cần xem chi phí",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C03.json",
+    "evidence_reference": "challenge/C03.json"
+  },
+  "C04": {
+    "sample_id": "C04",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Cùng lớp, chu kỳ giám sát 60 giây",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C04.json",
+    "evidence_reference": "challenge/C04.json"
+  },
+  "C05": {
+    "sample_id": "C05",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [
+      "R07"
+    ],
+    "label_reason": "SID liên kết khác chủ thể của hai đầu",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C05.json",
+    "evidence_reference": "challenge/C05.json"
+  },
+  "C06": {
+    "sample_id": "C06",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Ba SID SYSTEM trùng nhau",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C06.json",
+    "evidence_reference": "challenge/C06.json"
+  },
+  "C07": {
+    "sample_id": "C07",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [
+      "R08"
+    ],
+    "label_reason": "Timer nối với hành động dạng lệnh",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C07.json",
+    "evidence_reference": "challenge/C07.json"
+  },
+  "C08": {
+    "sample_id": "C08",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Timer chỉ nối với hành động ghi log",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C08.json",
+    "evidence_reference": "challenge/C08.json"
+  },
+  "C09": {
+    "sample_id": "C09",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Không phân giải được Consumer, chưa thấy chỉ dấu rủi ro",
+    "vm_verified": false,
+    "data_quality": "incomplete",
+    "file": "challenge/C09.json",
+    "evidence_reference": "challenge/C09.json"
+  },
+  "C10": {
+    "sample_id": "C10",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Thiếu tham chiếu Consumer, cần thu thập bổ sung",
+    "vm_verified": false,
+    "data_quality": "partial",
+    "file": "challenge/C10.json",
+    "evidence_reference": "challenge/C10.json"
+  },
+  "C11": {
+    "sample_id": "C11",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [
+      "R06",
+      "R08",
+      "R09"
+    ],
+    "label_reason": "Thăm dò nhanh có lệnh và log tạo liên kết cùng máy",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C11.json",
+    "evidence_reference": "challenge/C11.json"
+  },
+  "C12": {
+    "sample_id": "C12",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [
+      "R06",
+      "R08"
+    ],
+    "label_reason": "Cùng cấu hình nhưng log của máy khác",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C12.json",
+    "evidence_reference": "challenge/C12.json"
+  },
+  "C13": {
+    "sample_id": "C13",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Log đăng ký trùng đường dẫn của tác vụ ghi log",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C13.json",
+    "evidence_reference": "challenge/C13.json"
+  },
+  "C14": {
+    "sample_id": "C14",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [
+      "R06",
+      "R08"
+    ],
+    "label_reason": "Log đăng ký nằm ngoài khoảng thời gian",
+    "vm_verified": false,
+    "data_quality": "partial",
+    "file": "challenge/C14.json",
+    "evidence_reference": "challenge/C14.json"
+  },
+  "C15": {
+    "sample_id": "C15",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [
+      "R06",
+      "R08"
+    ],
+    "label_reason": "Sai đường dẫn trong log tạo liên kết",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C15.json",
+    "evidence_reference": "challenge/C15.json"
+  },
+  "C16": {
+    "sample_id": "C16",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Chính sách giả định đã duyệt bộ giám sát tải mỗi giây",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C16.json",
+    "evidence_reference": "challenge/C16.json"
+  },
+  "C17": {
+    "sample_id": "C17",
+    "label": "suspicious",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
+    "label_reason": "Chính sách giả định cấm gửi thư từ Consumer, ngoài phạm vi luật",
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C17.json",
+    "evidence_reference": "challenge/C17.json"
   },
   "C18": {
+    "sample_id": "C18",
     "label": "suspicious",
-    "file": "challenge/C18.json",
     "source": "synthetic",
-    "scenario": "Tùy chọn mã hóa với giá trị giữ chỗ, không có nội dung thực thi",
-    "reason": "Mẫu khớp các tiêu chí cảnh báo đã chỉ định.",
+    "split": "challenge",
     "expected_rule_ids": [
       "R01"
     ],
-    "rule_descriptions": {
-      "R01": "Cảnh báo khi Consumer gọi PowerShell với -EncodedCommand; tiêu chí là dạng truyền lệnh cần kiểm tra thêm."
-    },
-    "label_definition": "Nhãn theo chính sách thử nghiệm R01–R04: suspicious là cấu hình cần cảnh báo; benign là cấu hình không khớp các tiêu chí này. Nhãn không chứng minh có mã độc hoặc đã được phê duyệt ngoài thực tế.",
-    "scenario_group": "challenge_encoded_placeholder",
-    "split": "challenge",
-    "data_quality": "complete",
-    "vm_verified": false,
-    "subscription_created": null,
-    "trigger_observed": null,
-    "action_observed": null,
-    "prerequisites": [
-      "Mẫu tĩnh dùng kiểm thử phân loại, không dùng để thực thi."
-    ],
-    "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
-    "sample_id": "C18",
     "label_reason": "Tùy chọn mã hóa với giá trị giữ chỗ, không có nội dung thực thi",
-    "evidence_reference": "challenge/C18.json",
-    "related_scenario_group": "encoded_command"
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C18.json",
+    "evidence_reference": "challenge/C18.json"
   },
   "C19": {
+    "sample_id": "C19",
     "label": "suspicious",
-    "file": "challenge/C19.json",
     "source": "synthetic",
-    "scenario": "Cửa sổ ẩn, không có nội dung lệnh",
-    "reason": "Mẫu khớp các tiêu chí cảnh báo đã chỉ định.",
+    "split": "challenge",
     "expected_rule_ids": [
       "R02"
     ],
-    "rule_descriptions": {
-      "R02": "Cảnh báo khi Consumer gọi PowerShell với -WindowStyle Hidden; tiêu chí là yêu cầu chạy ẩn trong cấu hình WMI."
-    },
-    "label_definition": "Nhãn theo chính sách thử nghiệm R01–R04: suspicious là cấu hình cần cảnh báo; benign là cấu hình không khớp các tiêu chí này. Nhãn không chứng minh có mã độc hoặc đã được phê duyệt ngoài thực tế.",
-    "scenario_group": "challenge_hidden_no_command",
-    "split": "challenge",
-    "data_quality": "complete",
-    "vm_verified": false,
-    "subscription_created": null,
-    "trigger_observed": null,
-    "action_observed": null,
-    "prerequisites": [
-      "Mẫu tĩnh dùng kiểm thử phân loại, không dùng để thực thi."
-    ],
-    "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
-    "sample_id": "C19",
     "label_reason": "Cửa sổ ẩn, không có nội dung lệnh",
-    "evidence_reference": "challenge/C19.json",
-    "related_scenario_group": "hidden_window"
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C19.json",
+    "evidence_reference": "challenge/C19.json"
   },
   "C20": {
+    "sample_id": "C20",
     "label": "suspicious",
-    "file": "challenge/C20.json",
     "source": "synthetic",
-    "scenario": "Đường dẫn minh họa dưới Downloads",
-    "reason": "Mẫu khớp các tiêu chí cảnh báo đã chỉ định.",
+    "split": "challenge",
     "expected_rule_ids": [
       "R03"
     ],
-    "rule_descriptions": {
-      "R03": "Cảnh báo khi đường dẫn chương trình hoặc script được thực thi nằm trong Temp, AppData, Downloads hoặc Users\\Public theo chính sách lab; quyền ghi thực tế chưa được xác minh."
-    },
-    "label_definition": "Nhãn theo chính sách thử nghiệm R01–R04: suspicious là cấu hình cần cảnh báo; benign là cấu hình không khớp các tiêu chí này. Nhãn không chứng minh có mã độc hoặc đã được phê duyệt ngoài thực tế.",
-    "scenario_group": "challenge_downloads_target",
-    "split": "challenge",
-    "data_quality": "complete",
-    "vm_verified": false,
-    "subscription_created": null,
-    "trigger_observed": null,
-    "action_observed": null,
-    "prerequisites": [
-      "Mẫu tĩnh dùng kiểm thử phân loại, không dùng để thực thi."
-    ],
-    "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
-    "sample_id": "C20",
     "label_reason": "Đường dẫn minh họa dưới Downloads",
-    "evidence_reference": "challenge/C20.json",
-    "related_scenario_group": "downloads_script"
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C20.json",
+    "evidence_reference": "challenge/C20.json"
   },
   "C21": {
+    "sample_id": "C21",
     "label": "suspicious",
-    "file": "challenge/C21.json",
     "source": "synthetic",
-    "scenario": "Quan hệ shell tĩnh trong văn bản thử nghiệm có dòng lỗi cú pháp",
-    "reason": "Mẫu khớp các tiêu chí cảnh báo đã chỉ định.",
+    "split": "challenge",
     "expected_rule_ids": [
       "R04"
     ],
-    "rule_descriptions": {
-      "R04": "Cảnh báo khi ActiveScriptEventConsumer dùng WScript.Shell để khởi chạy shell; tiêu chí dựa trên nội dung script, không dựa riêng vào loại Consumer."
-    },
-    "label_definition": "Nhãn theo chính sách thử nghiệm R01–R04: suspicious là cấu hình cần cảnh báo; benign là cấu hình không khớp các tiêu chí này. Nhãn không chứng minh có mã độc hoặc đã được phê duyệt ngoài thực tế.",
-    "scenario_group": "challenge_invalid_vbs_shell",
-    "split": "challenge",
-    "data_quality": "complete",
-    "vm_verified": false,
-    "subscription_created": null,
-    "trigger_observed": null,
-    "action_observed": null,
-    "prerequisites": [
-      "Mẫu tĩnh dùng kiểm thử phân loại, không dùng để thực thi."
-    ],
-    "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
-    "sample_id": "C21",
     "label_reason": "Quan hệ shell tĩnh trong văn bản thử nghiệm có dòng lỗi cú pháp",
-    "evidence_reference": "challenge/C21.json",
-    "related_scenario_group": "script_shell"
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C21.json",
+    "evidence_reference": "challenge/C21.json"
   },
   "C22": {
-    "label": "benign",
-    "file": "challenge/C22.json",
-    "source": "synthetic",
-    "scenario": "Tên tham số chỉ xuất hiện trong dữ liệu đầu ra",
-    "reason": "Mẫu không khớp R01–R04 trong chính sách thử nghiệm.",
-    "expected_rule_ids": [],
-    "rule_descriptions": {},
-    "label_definition": "Nhãn theo chính sách thử nghiệm R01–R04: suspicious là cấu hình cần cảnh báo; benign là cấu hình không khớp các tiêu chí này. Nhãn không chứng minh có mã độc hoặc đã được phê duyệt ngoài thực tế.",
-    "scenario_group": "challenge_encoded_as_text",
-    "split": "challenge",
-    "data_quality": "complete",
-    "vm_verified": false,
-    "subscription_created": null,
-    "trigger_observed": null,
-    "action_observed": null,
-    "prerequisites": [
-      "Mẫu tĩnh dùng kiểm thử phân loại, không dùng để thực thi."
-    ],
-    "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "C22",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
     "label_reason": "Tên tham số chỉ xuất hiện trong dữ liệu đầu ra",
-    "evidence_reference": "challenge/C22.json",
-    "related_scenario_group": "encoded_command"
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C22.json",
+    "evidence_reference": "challenge/C22.json"
   },
   "C23": {
-    "label": "benign",
-    "file": "challenge/C23.json",
-    "source": "synthetic",
-    "scenario": "Đích tĩnh trong System32, nằm ngoài các nhóm thư mục cần rà soát",
-    "reason": "Mẫu không khớp R01–R04 trong chính sách thử nghiệm.",
-    "expected_rule_ids": [],
-    "rule_descriptions": {},
-    "label_definition": "Nhãn theo chính sách thử nghiệm R01–R04: suspicious là cấu hình cần cảnh báo; benign là cấu hình không khớp các tiêu chí này. Nhãn không chứng minh có mã độc hoặc đã được phê duyệt ngoài thực tế.",
-    "scenario_group": "challenge_system32_target",
-    "split": "challenge",
-    "data_quality": "complete",
-    "vm_verified": false,
-    "subscription_created": null,
-    "trigger_observed": null,
-    "action_observed": null,
-    "prerequisites": [
-      "Mẫu tĩnh dùng kiểm thử phân loại, không dùng để thực thi."
-    ],
-    "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "C23",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
     "label_reason": "Đích tĩnh trong System32, nằm ngoài các nhóm thư mục cần rà soát",
-    "evidence_reference": "challenge/C23.json",
-    "related_scenario_group": null
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C23.json",
+    "evidence_reference": "challenge/C23.json"
   },
   "C24": {
-    "label": "benign",
-    "file": "challenge/C24.json",
-    "source": "synthetic",
-    "scenario": "VBScript chỉ chứa từ khóa shell trong chú thích",
-    "reason": "Mẫu không khớp R01–R04 trong chính sách thử nghiệm.",
-    "expected_rule_ids": [],
-    "rule_descriptions": {},
-    "label_definition": "Nhãn theo chính sách thử nghiệm R01–R04: suspicious là cấu hình cần cảnh báo; benign là cấu hình không khớp các tiêu chí này. Nhãn không chứng minh có mã độc hoặc đã được phê duyệt ngoài thực tế.",
-    "scenario_group": "challenge_shell_in_comment",
-    "split": "challenge",
-    "data_quality": "complete",
-    "vm_verified": false,
-    "subscription_created": null,
-    "trigger_observed": null,
-    "action_observed": null,
-    "prerequisites": [
-      "Mẫu tĩnh dùng kiểm thử phân loại, không dùng để thực thi."
-    ],
-    "usage_note": "Chỉ đưa bản ghi Subscription vào Detector. ID, tên file, thư mục, labels.json và split chỉ phục vụ quản lý/đánh giá. Các mẫu cùng scenario_group phải ở cùng tập. Đây là dữ liệu mô phỏng dùng phát triển và kiểm thử; cần tập dữ liệu VM độc lập để đánh giá thực nghiệm.",
     "sample_id": "C24",
+    "label": "benign",
+    "source": "synthetic",
+    "split": "challenge",
+    "expected_rule_ids": [],
     "label_reason": "VBScript chỉ chứa từ khóa shell trong chú thích",
-    "evidence_reference": "challenge/C24.json",
-    "related_scenario_group": "script_shell"
+    "vm_verified": false,
+    "data_quality": "complete",
+    "file": "challenge/C24.json",
+    "evidence_reference": "challenge/C24.json"
   }
 }

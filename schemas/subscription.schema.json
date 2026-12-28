@@ -6,36 +6,84 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "subscription_id": { "type": "string", "minLength": 1 },
+    "subscription_id": {
+      "type": "string",
+      "minLength": 1
+    },
     "id_origin": {
       "type": "string",
-      "enum": ["input", "generated_from_content"]
+      "enum": [
+        "input",
+        "generated_from_content"
+      ]
     },
-    "computer": { "type": ["string", "null"] },
-    "namespace": { "type": "string", "minLength": 1 },
+    "computer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "namespace": {
+      "type": "string",
+      "minLength": 1
+    },
     "filter": {
       "anyOf": [
-        { "$ref": "#/$defs/filter" },
-        { "type": "null" }
+        {
+          "$ref": "#/$defs/filter"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
     "consumer": {
       "anyOf": [
-        { "$ref": "#/$defs/consumer" },
-        { "type": "null" }
+        {
+          "$ref": "#/$defs/consumer"
+        },
+        {
+          "type": "null"
+        }
       ]
     },
-    "binding": { "$ref": "#/$defs/binding" },
+    "binding": {
+      "$ref": "#/$defs/binding"
+    },
     "resolution_status": {
       "type": "string",
-      "enum": ["complete", "incomplete"]
+      "enum": [
+        "complete",
+        "incomplete"
+      ]
     },
     "missing_objects": {
       "type": "array",
       "uniqueItems": true,
-      "items": { "type": "string", "enum": ["filter", "consumer"] }
+      "items": {
+        "type": "string",
+        "enum": [
+          "filter",
+          "consumer"
+        ]
+      }
     },
-    "raw": { "type": "object" }
+    "raw": {
+      "type": "object"
+    },
+    "format_version": {
+      "enum": [
+        "1.0",
+        "1.1"
+      ]
+    },
+    "data_quality": {
+      "enum": [
+        "complete",
+        "partial",
+        "incomplete"
+      ]
+    }
   },
   "required": [
     "subscription_id",
@@ -50,33 +98,111 @@
     "raw"
   ],
   "$defs": {
-    "nullableString": { "type": ["string", "null"] },
+    "nullableString": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "filter": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "name": { "$ref": "#/$defs/nullableString" },
-        "query": { "$ref": "#/$defs/nullableString" },
-        "query_language": { "$ref": "#/$defs/nullableString" },
-        "event_namespace": { "$ref": "#/$defs/nullableString" },
-        "path": { "$ref": "#/$defs/nullableString" },
-        "identity": { "$ref": "#/$defs/nullableString" }
+        "name": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "query": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "query_language": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "event_namespace": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "identity": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "creator_sid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creator_account": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
-      "required": ["name", "query", "query_language", "event_namespace", "path", "identity"]
+      "required": [
+        "name",
+        "query",
+        "query_language",
+        "event_namespace",
+        "path",
+        "identity"
+      ]
     },
     "consumer": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "name": { "$ref": "#/$defs/nullableString" },
-        "type": { "$ref": "#/$defs/nullableString" },
-        "command_line": { "$ref": "#/$defs/nullableString" },
-        "executable_path": { "$ref": "#/$defs/nullableString" },
-        "script_text": { "$ref": "#/$defs/nullableString" },
-        "script_file_name": { "$ref": "#/$defs/nullableString" },
-        "scripting_engine": { "$ref": "#/$defs/nullableString" },
-        "path": { "$ref": "#/$defs/nullableString" },
-        "identity": { "$ref": "#/$defs/nullableString" }
+        "name": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "type": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "command_line": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "executable_path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "script_text": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "script_file_name": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "scripting_engine": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "identity": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "creator_sid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creator_account": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
       "required": [
         "name",
@@ -94,14 +220,48 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "filter": { "$ref": "#/$defs/nullableString" },
-        "consumer": { "$ref": "#/$defs/nullableString" },
-        "filter_path": { "$ref": "#/$defs/nullableString" },
-        "consumer_path": { "$ref": "#/$defs/nullableString" },
-        "path": { "$ref": "#/$defs/nullableString" },
-        "identity": { "$ref": "#/$defs/nullableString" },
-        "filter_identity": { "$ref": "#/$defs/nullableString" },
-        "consumer_identity": { "$ref": "#/$defs/nullableString" }
+        "filter": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "consumer": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "filter_path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "consumer_path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "path": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "identity": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "filter_identity": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "consumer_identity": {
+          "$ref": "#/$defs/nullableString"
+        },
+        "creator_sid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "creator_account": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "path_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
       },
       "required": [
         "filter",

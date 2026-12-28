@@ -6,13 +6,19 @@ from tools.evaluate_detector import evaluate, write_json_atomic
 
 
 def run_evaluation(split='evaluation', dataset_root=None):
+    if dataset_root is None and split in ('vm', 'independent'):
+        dataset_root = ROOT / 'dataset' / split
     root = Path(dataset_root or ROOT / 'dataset').resolve()
+    if not (root / 'labels.json').is_file():
+        raise ValueError(f'Chưa có manifest cho tập {split!r}')
     labels = parse_json((root / 'labels.json').read_bytes())
     if not isinstance(labels, dict):
         raise ValueError('labels.json must be an object')
+    if any(not isinstance(m,dict) or not isinstance(m.get("split"),str) for m in labels.values()):
+        raise ValueError("Manifest có bản ghi thiếu tập dữ liệu")
     selected = {k: v for k, v in labels.items() if isinstance(v, dict) and v.get('split') == split}
     if not selected:
-        raise ValueError(f'No samples in split {split!r}')
+        raise ValueError(f'Chưa có mẫu trong tập {split!r}')
     for key, meta in selected.items():
         path = meta.get('file')
         if not isinstance(path, str) or not path:
@@ -22,22 +28,15 @@ def run_evaluation(split='evaluation', dataset_root=None):
             raise ValueError(f'{key}: dataset file must stay inside dataset directory')
         if target.stat().st_size > 16 * 1024 * 1024:
             raise ValueError(f'{key}: sample too large')
-    # Avoid mixing synthetic and VM provenance in one reported metric.
-    provenance = {(str(v.get('source', 'unknown')), v.get('vm_verified') is True) for v in selected.values()}
-    if len(provenance) != 1:
-        raise ValueError('Keep synthetic and VM-verified samples in separate splits')
-    source, verified = next(iter(provenance))
-    report = evaluate(selected, root, split, baseline='tv4-local')
-    report['dataset_provenance'] = {'source': source, 'vm_verified_declared': verified, 'note': 'Provenance from manifest, not independently verified by TV4.'}
+    report = evaluate(selected, root, split, baseline='d12-source')
+    report['dataset_provenance']['note'] = 'Nguồn theo manifest. Cần kiểm tra minh chứng gốc.'
     report['run_id'] = uuid4().hex
-    for result in report['results']:
-        truth = result['label'] == 'suspicious'
-        pred = result['predicted_alert']
-        result['outcome'] = ('TP' if truth else 'FP') if pred else ('FN' if truth else 'TN')
     return report
 
 
 def save_evaluation(report, root=REPORTS):
+    if len(report['run_id']) != 32 or any(c not in '0123456789abcdef' for c in report['run_id']):
+        raise ValueError("Mã lần chạy không hợp lệ")
     path = Path(root) / ('evaluation-' + report['run_id'] + '.json')
     path.parent.mkdir(parents=True, exist_ok=True)
     write_json_atomic(path, report)

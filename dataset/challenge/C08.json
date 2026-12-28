@@ -1,0 +1,26 @@
+{
+  "subscription_id": "C08",
+  "computer": "LAB-A",
+  "namespace": "root\\subscription",
+  "filter": {
+    "name": "WatchC08",
+    "query": "SELECT * FROM __TimerEvent",
+    "query_language": "WQL",
+    "event_namespace": "root\\cimv2",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:__EventFilter.Name=\"WatchC08\""
+  },
+  "consumer": {
+    "name": "AuditC08",
+    "type": "LogFileEventConsumer",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:LogFileEventConsumer.Name=\"AuditC08\""
+  },
+  "binding": {
+    "filter": "WatchC08",
+    "consumer": "AuditC08",
+    "creator_sid": "S-1-5-18",
+    "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC08\"",
+    "consumer_path": "root\\subscription:LogFileEventConsumer.Name=\"AuditC08\""
+  }
+}

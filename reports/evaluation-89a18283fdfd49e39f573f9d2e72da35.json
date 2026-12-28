@@ -1,0 +1,3375 @@
+{
+  "evaluation_format_version": "1.2",
+  "decision_coverage": 1.0,
+  "resolved_metrics": {
+    "tp": 8,
+    "fp": 0,
+    "tn": 8,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  },
+  "decision_counts": {
+    "alert": 8,
+    "no_alert": 8
+  },
+  "decision_matrix": {
+    "benign": {
+      "alert": 0,
+      "no_alert": 8,
+      "unresolved": 0
+    },
+    "suspicious": {
+      "alert": 8,
+      "no_alert": 0,
+      "unresolved": 0
+    }
+  },
+  "timing_ms": {
+    "normalizer": 1.2320000005274778,
+    "detector": 4.228600002534222,
+    "schema": 106.13529999318416,
+    "pipeline": 111.59589999624586,
+    "evaluation": 119.03590000110853
+  },
+  "dataset_provenance": {
+    "source": "synthetic",
+    "vm_verified_declared": false,
+    "note": "Nguồn theo manifest. Cần kiểm tra minh chứng gốc."
+  },
+  "confusion_matrix": {
+    "tp": 8,
+    "fp": 0,
+    "tn": 8,
+    "fn": 0
+  },
+  "errors": [],
+  "baseline": "d12-source",
+  "generated_at": "2026-12-28T13:55:47.628576+00:00",
+  "python_version": "3.14.4",
+  "split": "development",
+  "enabled_rule_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09"
+  ],
+  "metrics_policy": {
+    "subscription_positive": "Một subscription là predicted positive khi matched_rule_ids không rỗng.",
+    "rule_positive": "Mỗi cặp subscription/rule được so sánh với expected_rule_ids của label.",
+    "zero_denominator": "Precision, recall và FPR là null khi mẫu số riêng bằng 0. F1 dùng 2*TP/(2*TP+FP+FN) và chỉ là null khi mẫu số F1 bằng 0; không thay bằng 0 hoặc 1.",
+    "incomplete_data": "Metric nhị phân đo có cảnh báo. Xem decision_matrix để tách hồ sơ chưa kết luận khỏi nhóm không có cảnh báo.",
+    "unanalysed_forms": "Không loại mẫu có unanalysed_forms; coverage báo riêng để diễn giải giới hạn."
+  },
+  "coverage": {
+    "subscriptions": 16,
+    "incomplete_count": 0,
+    "unresolved_count": 0,
+    "unresolved_ids": [],
+    "outside_scope_count": 7,
+    "labels": {
+      "suspicious": 8,
+      "benign": 8
+    },
+    "by_rule": {
+      "R01": {
+        "not_matched": 5,
+        "not_applicable": 9,
+        "matched": 2
+      },
+      "R02": {
+        "not_matched": 5,
+        "not_applicable": 9,
+        "matched": 2
+      },
+      "R03": {
+        "matched": 2,
+        "not_matched": 8,
+        "not_applicable": 6
+      },
+      "R04": {
+        "not_applicable": 13,
+        "not_matched": 1,
+        "matched": 2
+      },
+      "R05": {
+        "not_matched": 16
+      },
+      "R06": {
+        "not_matched": 16
+      },
+      "R07": {
+        "insufficient_data": 16
+      },
+      "R08": {
+        "not_matched": 16
+      },
+      "R09": {
+        "insufficient_data": 16
+      }
+    },
+    "complete_subscriptions": 16,
+    "incomplete_subscription_ids": [],
+    "subscriptions_with_unanalysed_forms": [
+      "S004",
+      "S005",
+      "S007",
+      "S008",
+      "S015",
+      "S019",
+      "S024"
+    ]
+  },
+  "subscription_metrics": {
+    "tp": 8,
+    "fp": 0,
+    "tn": 8,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  },
+  "rule_metrics": {
+    "R01": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 14,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "R02": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 14,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "R03": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 14,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "R04": {
+      "tp": 2,
+      "fp": 0,
+      "tn": 14,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0
+    },
+    "R05": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 16,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0
+    },
+    "R06": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 16,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0
+    },
+    "R07": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 16,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0
+    },
+    "R08": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 16,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0
+    },
+    "R09": {
+      "tp": 0,
+      "fp": 0,
+      "tn": 16,
+      "fn": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null,
+      "fpr": 0.0
+    }
+  },
+  "rule_metrics_micro": {
+    "tp": 8,
+    "fp": 0,
+    "tn": 136,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0
+  },
+  "results": [
+    {
+      "decision": "alert",
+      "outcome": "TP",
+      "explanation": "PowerShell đọc script từ AppData",
+      "timing_ms": {
+        "normalizer": 0.11359999916749075,
+        "detector": 0.8297000003949506,
+        "schema": 66.39820000054897,
+        "pipeline": 67.34150000011141
+      },
+      "evidence_reference": "suspicious/sample_s002.json",
+      "subscription_id": "S002",
+      "file": "suspicious/sample_s002.json",
+      "label": "suspicious",
+      "data_quality": "complete",
+      "expected_rule_ids": [
+        "R03"
+      ],
+      "predicted_rule_ids": [
+        "R03"
+      ],
+      "predicted_alert": true,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S002",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": true,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [
+          "R03"
+        ],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có tham số đầy đủ -EncodedCommand.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có -WindowStyle Hidden ở mức tham số.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "matched",
+            "reason": "Đích thực thi được cấu hình nằm trong Temp, AppData, Downloads hoặc Users\\Public theo chính sách lab; Detector không xác minh file, quyền hoặc lần thực thi thực tế.",
+            "evidence": [
+              {
+                "field": "consumer.command_line",
+                "value": "powershell.exe -NoProfile -File \"C:\\Users\\LabUser\\AppData\\Roaming\\LabTools\\check.ps1\"",
+                "matched_text": "\"C:\\Users\\LabUser\\AppData\\Roaming\\LabTools\\check.ps1\"",
+                "execution_target": "C:\\Users\\LabUser\\AppData\\Roaming\\LabTools\\check.ps1",
+                "execution_role": "powershell_file",
+                "path_groups": [
+                  "AppData"
+                ]
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_5e5a08b3",
+                "matched_text": "Action_5e5a08b3"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": [
+        {
+          "format_version": "1.1",
+          "alert_id": "ALR-2c1255b9c9e4e912bbbdb9332b91283b370654f13ffb48c2ff2e83e0bd8f3990",
+          "rule_id": "R03",
+          "subscription_id": "S002",
+          "computer": "D12-VM",
+          "namespace": "root\\subscription",
+          "severity": "medium",
+          "reason": "Đích thực thi được cấu hình nằm trong Temp, AppData, Downloads hoặc Users\\Public theo chính sách lab; Detector không xác minh file, quyền hoặc lần thực thi thực tế.",
+          "evidence": [
+            {
+              "field": "consumer.command_line",
+              "value": "powershell.exe -NoProfile -File \"C:\\Users\\LabUser\\AppData\\Roaming\\LabTools\\check.ps1\"",
+              "matched_text": "\"C:\\Users\\LabUser\\AppData\\Roaming\\LabTools\\check.ps1\"",
+              "execution_target": "C:\\Users\\LabUser\\AppData\\Roaming\\LabTools\\check.ps1",
+              "execution_role": "powershell_file",
+              "path_groups": [
+                "AppData"
+              ]
+            }
+          ],
+          "data_status": "complete",
+          "data_quality": "complete",
+          "rule_name": "Đường dẫn thực thi",
+          "input_fields": [
+            "consumer.command_line",
+            "consumer.executable_path",
+            "consumer.script_file_name"
+          ]
+        }
+      ]
+    },
+    {
+      "decision": "no_alert",
+      "outcome": "TN",
+      "explanation": "PowerShell đọc thời gian hệ thống",
+      "timing_ms": {
+        "normalizer": 0.09089999912248459,
+        "detector": 0.23520000104326755,
+        "schema": 2.465099998516962,
+        "pipeline": 2.791199998682714
+      },
+      "evidence_reference": "benign/sample_s004.json",
+      "subscription_id": "S004",
+      "file": "benign/sample_s004.json",
+      "label": "benign",
+      "data_quality": "complete",
+      "expected_rule_ids": [],
+      "predicted_rule_ids": [],
+      "predicted_alert": false,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [
+        {
+          "field": "consumer.command_line",
+          "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03.",
+          "rule_id": "R03"
+        }
+      ],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S004",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": false,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có tham số đầy đủ -EncodedCommand.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có -WindowStyle Hidden ở mức tham số.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_matched",
+            "reason": "Đã kiểm tra các đích thực thi tĩnh hỗ trợ nhưng không nằm trong nhóm path R03.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": [
+              {
+                "field": "consumer.command_line",
+                "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03."
+              }
+            ]
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_05a82960",
+                "matched_text": "Action_05a82960"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": [
+          {
+            "field": "consumer.command_line",
+            "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03.",
+            "rule_id": "R03"
+          }
+        ]
+      },
+      "alerts": []
+    },
+    {
+      "decision": "no_alert",
+      "outcome": "TN",
+      "explanation": "VBScript xử lý chuỗi trong bộ nhớ",
+      "timing_ms": {
+        "normalizer": 0.07689999983995222,
+        "detector": 0.21500000002561137,
+        "schema": 2.405499999440508,
+        "pipeline": 2.6973999993060715
+      },
+      "evidence_reference": "benign/sample_s005.json",
+      "subscription_id": "S005",
+      "file": "benign/sample_s005.json",
+      "label": "benign",
+      "data_quality": "complete",
+      "expected_rule_ids": [],
+      "predicted_rule_ids": [],
+      "predicted_alert": false,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [
+        {
+          "field": "consumer.script_text",
+          "rule_id": "R03",
+          "reason": "R03 không suy ra đích thực thi từ consumer.script_text hoặc script động."
+        }
+      ],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S005",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": false,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "reason": "Không có đích thực thi tĩnh thuộc dạng R03 hỗ trợ để kết luận.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_matched",
+            "reason": "Đã phân tích VBScript tĩnh nhưng không có quan hệ WScript.Shell -> Run/Exec phù hợp R04.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "ActiveScriptEventConsumer",
+                "matched_text": "ActiveScriptEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "ActiveScriptEventConsumer",
+                "matched_text": "ActiveScriptEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_51a91f93",
+                "matched_text": "Action_51a91f93"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": [
+          {
+            "field": "consumer.script_text",
+            "rule_id": "R03",
+            "reason": "R03 không suy ra đích thực thi từ consumer.script_text hoặc script động."
+          }
+        ]
+      },
+      "alerts": []
+    },
+    {
+      "decision": "alert",
+      "outcome": "TP",
+      "explanation": "Biến thể chữ hoa/thường và khoảng trắng của tham số chạy ẩn",
+      "timing_ms": {
+        "normalizer": 0.06690000009257346,
+        "detector": 0.25920000007317867,
+        "schema": 2.5831000002654037,
+        "pipeline": 2.909200000431156
+      },
+      "evidence_reference": "suspicious/sample_s007.json",
+      "subscription_id": "S007",
+      "file": "suspicious/sample_s007.json",
+      "label": "suspicious",
+      "data_quality": "complete",
+      "expected_rule_ids": [
+        "R02"
+      ],
+      "predicted_rule_ids": [
+        "R02"
+      ],
+      "predicted_alert": true,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [
+        {
+          "field": "consumer.command_line",
+          "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03.",
+          "rule_id": "R03"
+        }
+      ],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S007",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": true,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [
+          "R02"
+        ],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có tham số đầy đủ -EncodedCommand.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "matched",
+            "reason": "PowerShell được gọi trực tiếp với tham số -WindowStyle và giá trị Hidden.",
+            "evidence": [
+              {
+                "field": "consumer.command_line",
+                "value": "PowerShell.exe   -NoProfile   -windowstyle hidden -Command \"Get-Date\"",
+                "matched_text": "-windowstyle hidden"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_matched",
+            "reason": "Đã kiểm tra các đích thực thi tĩnh hỗ trợ nhưng không nằm trong nhóm path R03.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": [
+              {
+                "field": "consumer.command_line",
+                "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03."
+              }
+            ]
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_fa2fff3d",
+                "matched_text": "Action_fa2fff3d"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": [
+          {
+            "field": "consumer.command_line",
+            "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03.",
+            "rule_id": "R03"
+          }
+        ]
+      },
+      "alerts": [
+        {
+          "format_version": "1.1",
+          "alert_id": "ALR-48157943026b92302127c0a982b82acdf5dfed38c0d9064f4533f40e77bb6682",
+          "rule_id": "R02",
+          "subscription_id": "S007",
+          "computer": "D12-VM",
+          "namespace": "root\\subscription",
+          "severity": "medium",
+          "reason": "PowerShell được gọi trực tiếp với tham số -WindowStyle và giá trị Hidden.",
+          "evidence": [
+            {
+              "field": "consumer.command_line",
+              "value": "PowerShell.exe   -NoProfile   -windowstyle hidden -Command \"Get-Date\"",
+              "matched_text": "-windowstyle hidden"
+            }
+          ],
+          "data_status": "complete",
+          "data_quality": "complete",
+          "rule_name": "PowerShell Hidden",
+          "input_fields": [
+            "consumer.command_line"
+          ]
+        }
+      ]
+    },
+    {
+      "decision": "alert",
+      "outcome": "TP",
+      "explanation": "PowerShell yêu cầu kiểu cửa sổ ẩn",
+      "timing_ms": {
+        "normalizer": 0.06290000055741984,
+        "detector": 0.24300000040966552,
+        "schema": 2.8539999984786846,
+        "pipeline": 3.15989999944577
+      },
+      "evidence_reference": "suspicious/sample_s008.json",
+      "subscription_id": "S008",
+      "file": "suspicious/sample_s008.json",
+      "label": "suspicious",
+      "data_quality": "complete",
+      "expected_rule_ids": [
+        "R02"
+      ],
+      "predicted_rule_ids": [
+        "R02"
+      ],
+      "predicted_alert": true,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [
+        {
+          "field": "consumer.command_line",
+          "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03.",
+          "rule_id": "R03"
+        }
+      ],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S008",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": true,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [
+          "R02"
+        ],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có tham số đầy đủ -EncodedCommand.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "matched",
+            "reason": "PowerShell được gọi trực tiếp với tham số -WindowStyle và giá trị Hidden.",
+            "evidence": [
+              {
+                "field": "consumer.command_line",
+                "value": "powershell.exe -NoProfile -WindowStyle Hidden -Command \"Write-Output 'Lab check'\"",
+                "matched_text": "-WindowStyle Hidden"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_matched",
+            "reason": "Đã kiểm tra các đích thực thi tĩnh hỗ trợ nhưng không nằm trong nhóm path R03.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": [
+              {
+                "field": "consumer.command_line",
+                "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03."
+              }
+            ]
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_acbb46f8",
+                "matched_text": "Action_acbb46f8"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": [
+          {
+            "field": "consumer.command_line",
+            "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03.",
+            "rule_id": "R03"
+          }
+        ]
+      },
+      "alerts": [
+        {
+          "format_version": "1.1",
+          "alert_id": "ALR-8ef918d2933eb82762143ec9e5c632d036392165f7d9956596b2ddda5a57b8df",
+          "rule_id": "R02",
+          "subscription_id": "S008",
+          "computer": "D12-VM",
+          "namespace": "root\\subscription",
+          "severity": "medium",
+          "reason": "PowerShell được gọi trực tiếp với tham số -WindowStyle và giá trị Hidden.",
+          "evidence": [
+            {
+              "field": "consumer.command_line",
+              "value": "powershell.exe -NoProfile -WindowStyle Hidden -Command \"Write-Output 'Lab check'\"",
+              "matched_text": "-WindowStyle Hidden"
+            }
+          ],
+          "data_status": "complete",
+          "data_quality": "complete",
+          "rule_name": "PowerShell Hidden",
+          "input_fields": [
+            "consumer.command_line"
+          ]
+        }
+      ]
+    },
+    {
+      "decision": "alert",
+      "outcome": "TP",
+      "explanation": "PowerShell truyền lệnh qua Base64 UTF-16LE",
+      "timing_ms": {
+        "normalizer": 0.0763000007282244,
+        "detector": 0.2996000002895016,
+        "schema": 2.7254999986325856,
+        "pipeline": 3.1013999996503117
+      },
+      "evidence_reference": "suspicious/sample_s009.json",
+      "subscription_id": "S009",
+      "file": "suspicious/sample_s009.json",
+      "label": "suspicious",
+      "data_quality": "complete",
+      "expected_rule_ids": [
+        "R01"
+      ],
+      "predicted_rule_ids": [
+        "R01"
+      ],
+      "predicted_alert": true,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S009",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": true,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [
+          "R01"
+        ],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "matched",
+            "reason": "PowerShell được gọi trực tiếp với tham số -EncodedCommand; nội dung mã hóa không được thực thi hoặc giải mã.",
+            "evidence": [
+              {
+                "field": "consumer.command_line",
+                "value": "powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAEwAYQBiACAAYwBoAGUAYwBrACcA",
+                "matched_text": "-EncodedCommand"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có -WindowStyle Hidden ở mức tham số.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_matched",
+            "reason": "Đã kiểm tra các đích thực thi tĩnh hỗ trợ nhưng không nằm trong nhóm path R03.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_b859e98a",
+                "matched_text": "Action_b859e98a"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": [
+        {
+          "format_version": "1.1",
+          "alert_id": "ALR-1d66d6b208c5d3626638249d2ee438a150d887ee26cafb9032e4b57f35a7ca47",
+          "rule_id": "R01",
+          "subscription_id": "S009",
+          "computer": "D12-VM",
+          "namespace": "root\\subscription",
+          "severity": "medium",
+          "reason": "PowerShell được gọi trực tiếp với tham số -EncodedCommand; nội dung mã hóa không được thực thi hoặc giải mã.",
+          "evidence": [
+            {
+              "field": "consumer.command_line",
+              "value": "powershell.exe -NoProfile -EncodedCommand VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAnAEwAYQBiACAAYwBoAGUAYwBrACcA",
+              "matched_text": "-EncodedCommand"
+            }
+          ],
+          "data_status": "complete",
+          "data_quality": "complete",
+          "rule_name": "PowerShell EncodedCommand",
+          "input_fields": [
+            "consumer.command_line"
+          ]
+        }
+      ]
+    },
+    {
+      "decision": "no_alert",
+      "outcome": "TN",
+      "explanation": "Binding thứ hai dùng chung Filter kiểm toán tiến trình",
+      "timing_ms": {
+        "normalizer": 0.1021999996737577,
+        "detector": 0.14030000056663994,
+        "schema": 2.5616999992053024,
+        "pipeline": 2.8041999994457
+      },
+      "evidence_reference": "benign/sample_s010.json",
+      "subscription_id": "S010",
+      "file": "benign/sample_s010.json",
+      "label": "benign",
+      "data_quality": "complete",
+      "expected_rule_ids": [],
+      "predicted_rule_ids": [],
+      "predicted_alert": false,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S010",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": false,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "reason": "Không có đích thực thi tĩnh thuộc dạng R03 hỗ trợ để kết luận.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "LogFileEventConsumer",
+                "matched_text": "LogFileEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "LogFileEventConsumer",
+                "matched_text": "LogFileEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_0217b277",
+                "matched_text": "Action_0217b277"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": []
+    },
+    {
+      "decision": "no_alert",
+      "outcome": "TN",
+      "explanation": "Ghi sự kiện kiểm toán tiến trình vào Event Log",
+      "timing_ms": {
+        "normalizer": 0.07619999996677507,
+        "detector": 0.11669999912555795,
+        "schema": 2.3199999995995313,
+        "pipeline": 2.5128999986918643
+      },
+      "evidence_reference": "benign/sample_s011.json",
+      "subscription_id": "S011",
+      "file": "benign/sample_s011.json",
+      "label": "benign",
+      "data_quality": "complete",
+      "expected_rule_ids": [],
+      "predicted_rule_ids": [],
+      "predicted_alert": false,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S011",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": false,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "reason": "Không có đích thực thi tĩnh thuộc dạng R03 hỗ trợ để kết luận.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "NTEventLogEventConsumer",
+                "matched_text": "NTEventLogEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "NTEventLogEventConsumer",
+                "matched_text": "NTEventLogEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_6c9b1cf2",
+                "matched_text": "Action_6c9b1cf2"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": []
+    },
+    {
+      "decision": "no_alert",
+      "outcome": "TN",
+      "explanation": "Ghi nhận notepad khởi động vào file log",
+      "timing_ms": {
+        "normalizer": 0.06159999975352548,
+        "detector": 0.10649999967426993,
+        "schema": 2.292400000442285,
+        "pipeline": 2.4604999998700805
+      },
+      "evidence_reference": "benign/sample_s012.json",
+      "subscription_id": "S012",
+      "file": "benign/sample_s012.json",
+      "label": "benign",
+      "data_quality": "complete",
+      "expected_rule_ids": [],
+      "predicted_rule_ids": [],
+      "predicted_alert": false,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S012",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": false,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "reason": "Không có đích thực thi tĩnh thuộc dạng R03 hỗ trợ để kết luận.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "LogFileEventConsumer",
+                "matched_text": "LogFileEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "LogFileEventConsumer",
+                "matched_text": "LogFileEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_08020992",
+                "matched_text": "Action_08020992"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": []
+    },
+    {
+      "decision": "no_alert",
+      "outcome": "TN",
+      "explanation": "Lệnh cmd hiển thị thông báo kiểm tra",
+      "timing_ms": {
+        "normalizer": 0.06179999945743475,
+        "detector": 0.182699999641045,
+        "schema": 2.337500000066939,
+        "pipeline": 2.5819999991654186
+      },
+      "evidence_reference": "benign/sample_s014.json",
+      "subscription_id": "S014",
+      "file": "benign/sample_s014.json",
+      "label": "benign",
+      "data_quality": "complete",
+      "expected_rule_ids": [],
+      "predicted_rule_ids": [],
+      "predicted_alert": false,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S014",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": false,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Executable trực tiếp trong consumer.command_line không phải PowerShell.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Executable trực tiếp trong consumer.command_line không phải PowerShell.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_matched",
+            "reason": "Đã kiểm tra các đích thực thi tĩnh hỗ trợ nhưng không nằm trong nhóm path R03.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_3f94f2a5",
+                "matched_text": "Action_3f94f2a5"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": []
+    },
+    {
+      "decision": "no_alert",
+      "outcome": "TN",
+      "explanation": "PowerShell hiển thị thông báo kiểm tra",
+      "timing_ms": {
+        "normalizer": 0.06990000110818073,
+        "detector": 0.33790000088629313,
+        "schema": 2.8391999985615257,
+        "pipeline": 3.2470000005559996
+      },
+      "evidence_reference": "benign/sample_s015.json",
+      "subscription_id": "S015",
+      "file": "benign/sample_s015.json",
+      "label": "benign",
+      "data_quality": "complete",
+      "expected_rule_ids": [],
+      "predicted_rule_ids": [],
+      "predicted_alert": false,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [
+        {
+          "field": "consumer.command_line",
+          "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03.",
+          "rule_id": "R03"
+        }
+      ],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S015",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": false,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có tham số đầy đủ -EncodedCommand.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có -WindowStyle Hidden ở mức tham số.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_matched",
+            "reason": "Đã kiểm tra các đích thực thi tĩnh hỗ trợ nhưng không nằm trong nhóm path R03.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": [
+              {
+                "field": "consumer.command_line",
+                "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03."
+              }
+            ]
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_3575c342",
+                "matched_text": "Action_3575c342"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": [
+          {
+            "field": "consumer.command_line",
+            "reason": "Nội dung PowerShell -Command là script động, không được phân tích R03.",
+            "rule_id": "R03"
+          }
+        ]
+      },
+      "alerts": []
+    },
+    {
+      "decision": "alert",
+      "outcome": "TP",
+      "explanation": "PowerShell truyền lệnh qua Base64 UTF-16LE",
+      "timing_ms": {
+        "normalizer": 0.08890000026440248,
+        "detector": 0.4381000017019687,
+        "schema": 2.66149999879417,
+        "pipeline": 3.1885000007605413
+      },
+      "evidence_reference": "suspicious/sample_s016.json",
+      "subscription_id": "S016",
+      "file": "suspicious/sample_s016.json",
+      "label": "suspicious",
+      "data_quality": "complete",
+      "expected_rule_ids": [
+        "R01"
+      ],
+      "predicted_rule_ids": [
+        "R01"
+      ],
+      "predicted_alert": true,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S016",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": true,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [
+          "R01"
+        ],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "matched",
+            "reason": "PowerShell được gọi trực tiếp với tham số -EncodedCommand; nội dung mã hóa không được thực thi hoặc giải mã.",
+            "evidence": [
+              {
+                "field": "consumer.command_line",
+                "value": "powershell.exe -NoProfile -ENCODEDCOMMAND RwBlAHQALQBEAGEAdABlAA==",
+                "matched_text": "-ENCODEDCOMMAND"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_matched",
+            "reason": "Đã phân tích lời gọi PowerShell trực tiếp nhưng không có -WindowStyle Hidden ở mức tham số.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_matched",
+            "reason": "Đã kiểm tra các đích thực thi tĩnh hỗ trợ nhưng không nằm trong nhóm path R03.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_63b98262",
+                "matched_text": "Action_63b98262"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": [
+        {
+          "format_version": "1.1",
+          "alert_id": "ALR-4c49bb8009585df640df9255932b1eaad678be883ec117d8b6e6910f7427298b",
+          "rule_id": "R01",
+          "subscription_id": "S016",
+          "computer": "D12-VM",
+          "namespace": "root\\subscription",
+          "severity": "medium",
+          "reason": "PowerShell được gọi trực tiếp với tham số -EncodedCommand; nội dung mã hóa không được thực thi hoặc giải mã.",
+          "evidence": [
+            {
+              "field": "consumer.command_line",
+              "value": "powershell.exe -NoProfile -ENCODEDCOMMAND RwBlAHQALQBEAGEAdABlAA==",
+              "matched_text": "-ENCODEDCOMMAND"
+            }
+          ],
+          "data_status": "complete",
+          "data_quality": "complete",
+          "rule_name": "PowerShell EncodedCommand",
+          "input_fields": [
+            "consumer.command_line"
+          ]
+        }
+      ]
+    },
+    {
+      "decision": "alert",
+      "outcome": "TP",
+      "explanation": "ActiveScript khởi chạy cmd để hiển thị thông báo",
+      "timing_ms": {
+        "normalizer": 0.06989999928919133,
+        "detector": 0.21580000066023786,
+        "schema": 3.169300000081421,
+        "pipeline": 3.45500000003085
+      },
+      "evidence_reference": "suspicious/sample_s019.json",
+      "subscription_id": "S019",
+      "file": "suspicious/sample_s019.json",
+      "label": "suspicious",
+      "data_quality": "complete",
+      "expected_rule_ids": [
+        "R04"
+      ],
+      "predicted_rule_ids": [
+        "R04"
+      ],
+      "predicted_alert": true,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [
+        {
+          "field": "consumer.script_text",
+          "rule_id": "R03",
+          "reason": "R03 không suy ra đích thực thi từ consumer.script_text hoặc script động."
+        }
+      ],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S019",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": true,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [
+          "R04"
+        ],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "reason": "Không có đích thực thi tĩnh thuộc dạng R03 hỗ trợ để kết luận.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "matched",
+            "reason": "VBScript tạo WScript.Shell và dùng chính đối tượng đó gọi Run/Exec để khởi chạy shell tĩnh theo chính sách lab.",
+            "evidence": [
+              {
+                "field": "consumer.script_text",
+                "value": "Dim shell\nSet shell = CreateObject(\"WScript.Shell\")\nshell.Run \"cmd.exe /c echo Lab check\", 1, False",
+                "matched_text": "Set shell = CreateObject(\"WScript.Shell\")",
+                "evidence_role": "wscript_shell_creation",
+                "variable": "shell"
+              },
+              {
+                "field": "consumer.script_text",
+                "value": "Dim shell\nSet shell = CreateObject(\"WScript.Shell\")\nshell.Run \"cmd.exe /c echo Lab check\", 1, False",
+                "matched_text": "shell.Run \"cmd.exe /c echo Lab check\", 1, False",
+                "evidence_role": "wscript_shell_call",
+                "method": "run",
+                "variable": "shell",
+                "execution_target": "cmd.exe",
+                "shell_name": "cmd.exe",
+                "command_literal": "\"cmd.exe /c echo Lab check\""
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "ActiveScriptEventConsumer",
+                "matched_text": "ActiveScriptEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "ActiveScriptEventConsumer",
+                "matched_text": "ActiveScriptEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_aa9eba07",
+                "matched_text": "Action_aa9eba07"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": [
+          {
+            "field": "consumer.script_text",
+            "rule_id": "R03",
+            "reason": "R03 không suy ra đích thực thi từ consumer.script_text hoặc script động."
+          }
+        ]
+      },
+      "alerts": [
+        {
+          "format_version": "1.1",
+          "alert_id": "ALR-44c09a0caa6f3df88bd8965f2b653c3ad0a0952bfd2c075012b890222b7fc62d",
+          "rule_id": "R04",
+          "subscription_id": "S019",
+          "computer": "D12-VM",
+          "namespace": "root\\subscription",
+          "severity": "medium",
+          "reason": "VBScript tạo WScript.Shell và dùng chính đối tượng đó gọi Run/Exec để khởi chạy shell tĩnh theo chính sách lab.",
+          "evidence": [
+            {
+              "field": "consumer.script_text",
+              "value": "Dim shell\nSet shell = CreateObject(\"WScript.Shell\")\nshell.Run \"cmd.exe /c echo Lab check\", 1, False",
+              "matched_text": "Set shell = CreateObject(\"WScript.Shell\")",
+              "evidence_role": "wscript_shell_creation",
+              "variable": "shell"
+            },
+            {
+              "field": "consumer.script_text",
+              "value": "Dim shell\nSet shell = CreateObject(\"WScript.Shell\")\nshell.Run \"cmd.exe /c echo Lab check\", 1, False",
+              "matched_text": "shell.Run \"cmd.exe /c echo Lab check\", 1, False",
+              "evidence_role": "wscript_shell_call",
+              "method": "run",
+              "variable": "shell",
+              "execution_target": "cmd.exe",
+              "shell_name": "cmd.exe",
+              "command_literal": "\"cmd.exe /c echo Lab check\""
+            }
+          ],
+          "data_status": "complete",
+          "data_quality": "complete",
+          "rule_name": "VBScript gọi shell",
+          "input_fields": [
+            "consumer.script_text",
+            "consumer.scripting_engine"
+          ]
+        }
+      ]
+    },
+    {
+      "decision": "alert",
+      "outcome": "TP",
+      "explanation": "Thực thi file batch từ thư mục Temp qua cmd",
+      "timing_ms": {
+        "normalizer": 0.06310000026132911,
+        "detector": 0.22869999884278513,
+        "schema": 2.5495000008959323,
+        "pipeline": 2.8413000000000466
+      },
+      "evidence_reference": "suspicious/sample_s021.json",
+      "subscription_id": "S021",
+      "file": "suspicious/sample_s021.json",
+      "label": "suspicious",
+      "data_quality": "complete",
+      "expected_rule_ids": [
+        "R03"
+      ],
+      "predicted_rule_ids": [
+        "R03"
+      ],
+      "predicted_alert": true,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S021",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": true,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [
+          "R03"
+        ],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Executable trực tiếp trong consumer.command_line không phải PowerShell.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Executable trực tiếp trong consumer.command_line không phải PowerShell.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "matched",
+            "reason": "Đích thực thi được cấu hình nằm trong Temp, AppData, Downloads hoặc Users\\Public theo chính sách lab; Detector không xác minh file, quyền hoặc lần thực thi thực tế.",
+            "evidence": [
+              {
+                "field": "consumer.command_line",
+                "value": "cmd.exe /c \"C:\\Users\\LabUser\\AppData\\Local\\Temp\\lab-check.cmd\"",
+                "matched_text": "\"C:\\Users\\LabUser\\AppData\\Local\\Temp\\lab-check.cmd\"",
+                "execution_target": "C:\\Users\\LabUser\\AppData\\Local\\Temp\\lab-check.cmd",
+                "execution_role": "cmd_c_target",
+                "path_groups": [
+                  "AppData",
+                  "Temp"
+                ]
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_914933f0",
+                "matched_text": "Action_914933f0"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": [
+        {
+          "format_version": "1.1",
+          "alert_id": "ALR-decc1e65bee9b184467707bcd730392a8b1f818a49ea412abd9080ea4ea565fd",
+          "rule_id": "R03",
+          "subscription_id": "S021",
+          "computer": "D12-VM",
+          "namespace": "root\\subscription",
+          "severity": "medium",
+          "reason": "Đích thực thi được cấu hình nằm trong Temp, AppData, Downloads hoặc Users\\Public theo chính sách lab; Detector không xác minh file, quyền hoặc lần thực thi thực tế.",
+          "evidence": [
+            {
+              "field": "consumer.command_line",
+              "value": "cmd.exe /c \"C:\\Users\\LabUser\\AppData\\Local\\Temp\\lab-check.cmd\"",
+              "matched_text": "\"C:\\Users\\LabUser\\AppData\\Local\\Temp\\lab-check.cmd\"",
+              "execution_target": "C:\\Users\\LabUser\\AppData\\Local\\Temp\\lab-check.cmd",
+              "execution_role": "cmd_c_target",
+              "path_groups": [
+                "AppData",
+                "Temp"
+              ]
+            }
+          ],
+          "data_status": "complete",
+          "data_quality": "complete",
+          "rule_name": "Đường dẫn thực thi",
+          "input_fields": [
+            "consumer.command_line",
+            "consumer.executable_path",
+            "consumer.script_file_name"
+          ]
+        }
+      ]
+    },
+    {
+      "decision": "no_alert",
+      "outcome": "TN",
+      "explanation": "Đọc tài khoản của tiến trình thực thi",
+      "timing_ms": {
+        "normalizer": 0.06340000072668772,
+        "detector": 0.1550999986648094,
+        "schema": 2.7991000006295508,
+        "pipeline": 3.017600000021048
+      },
+      "evidence_reference": "benign/sample_s022.json",
+      "subscription_id": "S022",
+      "file": "benign/sample_s022.json",
+      "label": "benign",
+      "data_quality": "complete",
+      "expected_rule_ids": [],
+      "predicted_rule_ids": [],
+      "predicted_alert": false,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S022",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": false,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Executable trực tiếp trong consumer.command_line không phải PowerShell.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Executable trực tiếp trong consumer.command_line không phải PowerShell.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_matched",
+            "reason": "Đã kiểm tra các đích thực thi tĩnh hỗ trợ nhưng không nằm trong nhóm path R03.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "not_applicable",
+            "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "CommandLineEventConsumer",
+                "matched_text": "CommandLineEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_ae311cd5",
+                "matched_text": "Action_ae311cd5"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": []
+      },
+      "alerts": []
+    },
+    {
+      "decision": "alert",
+      "outcome": "TP",
+      "explanation": "ActiveScript khởi chạy PowerShell đọc thời gian",
+      "timing_ms": {
+        "normalizer": 0.08750000051804818,
+        "detector": 0.22510000053443946,
+        "schema": 3.173699999024393,
+        "pipeline": 3.4863000000768807
+      },
+      "evidence_reference": "suspicious/sample_s024.json",
+      "subscription_id": "S024",
+      "file": "suspicious/sample_s024.json",
+      "label": "suspicious",
+      "data_quality": "complete",
+      "expected_rule_ids": [
+        "R04"
+      ],
+      "predicted_rule_ids": [
+        "R04"
+      ],
+      "predicted_alert": true,
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "unanalysed_forms": [
+        {
+          "field": "consumer.script_text",
+          "rule_id": "R03",
+          "reason": "R03 không suy ra đích thực thi từ consumer.script_text hoặc script động."
+        }
+      ],
+      "normalization_status": "ok",
+      "detector_status": "ok",
+      "analysis": {
+        "subscription_id": "S024",
+        "computer": "D12-VM",
+        "namespace": "root\\subscription",
+        "resolution_status": "complete",
+        "data_status": "complete",
+        "unavailable_fields": [],
+        "binding_observed": true,
+        "relationship_issue": null,
+        "risk_detected": true,
+        "execution_status": "unconfirmed",
+        "matched_rule_ids": [
+          "R04"
+        ],
+        "rule_results": {
+          "R01": {
+            "rule_id": "R01",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R02": {
+            "rule_id": "R02",
+            "status": "not_applicable",
+            "reason": "Mốc 2 chỉ phân tích consumer.command_line; Consumer này không phải CommandLineEventConsumer.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R03": {
+            "rule_id": "R03",
+            "status": "not_applicable",
+            "reason": "Không có đích thực thi tĩnh thuộc dạng R03 hỗ trợ để kết luận.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R04": {
+            "rule_id": "R04",
+            "status": "matched",
+            "reason": "VBScript tạo WScript.Shell và dùng chính đối tượng đó gọi Run/Exec để khởi chạy shell tĩnh theo chính sách lab.",
+            "evidence": [
+              {
+                "field": "consumer.script_text",
+                "value": "Dim shell\nSet shell = CreateObject(\"WScript.Shell\")\nshell.Run \"powershell.exe -NoProfile -Command Get-Date\", 1, False",
+                "matched_text": "Set shell = CreateObject(\"WScript.Shell\")",
+                "evidence_role": "wscript_shell_creation",
+                "variable": "shell"
+              },
+              {
+                "field": "consumer.script_text",
+                "value": "Dim shell\nSet shell = CreateObject(\"WScript.Shell\")\nshell.Run \"powershell.exe -NoProfile -Command Get-Date\", 1, False",
+                "matched_text": "shell.Run \"powershell.exe -NoProfile -Command Get-Date\", 1, False",
+                "evidence_role": "wscript_shell_call",
+                "method": "run",
+                "variable": "shell",
+                "execution_target": "powershell.exe",
+                "shell_name": "powershell.exe",
+                "command_literal": "\"powershell.exe -NoProfile -Command Get-Date\""
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R05": {
+            "rule_id": "R05",
+            "status": "not_matched",
+            "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+            "evidence": [
+              {
+                "field": "namespace",
+                "value": "root\\subscription",
+                "matched_text": "root\\subscription"
+              },
+              {
+                "field": "event_namespace",
+                "value": "root\\cimv2",
+                "matched_text": "root\\cimv2"
+              },
+              {
+                "field": "consumer",
+                "value": "ActiveScriptEventConsumer",
+                "matched_text": "ActiveScriptEventConsumer"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R06": {
+            "rule_id": "R06",
+            "status": "not_matched",
+            "reason": "Không thuộc nhóm thăm dò nhanh.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "event_class",
+                "value": "Win32_ProcessStartTrace",
+                "matched_text": "Win32_ProcessStartTrace"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R07": {
+            "rule_id": "R07",
+            "status": "insufficient_data",
+            "reason": "Thiếu CreatorSID của ít nhất một đối tượng.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R08": {
+            "rule_id": "R08",
+            "status": "not_matched",
+            "reason": "Liên kết có thể đối chiếu, chưa thấy tổ hợp kích hoạt rủi ro.",
+            "evidence": [
+              {
+                "field": "query",
+                "value": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'",
+                "matched_text": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'notepad.exe'"
+              },
+              {
+                "field": "consumer",
+                "value": "ActiveScriptEventConsumer",
+                "matched_text": "ActiveScriptEventConsumer"
+              },
+              {
+                "field": "binding",
+                "value": "Action_f9706085",
+                "matched_text": "Action_f9706085"
+              }
+            ],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          },
+          "R09": {
+            "rule_id": "R09",
+            "status": "insufficient_data",
+            "reason": "Cần Sysmon, cửa sổ log, máy và hai đường dẫn có namespace xác định.",
+            "evidence": [],
+            "notes": [],
+            "unavailable_fields": [],
+            "unanalysed_forms": []
+          }
+        },
+        "unanalysed_forms": [
+          {
+            "field": "consumer.script_text",
+            "rule_id": "R03",
+            "reason": "R03 không suy ra đích thực thi từ consumer.script_text hoặc script động."
+          }
+        ]
+      },
+      "alerts": [
+        {
+          "format_version": "1.1",
+          "alert_id": "ALR-9a359154f304c8dbae580c423b1e92232aabaeb617d50793f27198cfbbf0feb2",
+          "rule_id": "R04",
+          "subscription_id": "S024",
+          "computer": "D12-VM",
+          "namespace": "root\\subscription",
+          "severity": "medium",
+          "reason": "VBScript tạo WScript.Shell và dùng chính đối tượng đó gọi Run/Exec để khởi chạy shell tĩnh theo chính sách lab.",
+          "evidence": [
+            {
+              "field": "consumer.script_text",
+              "value": "Dim shell\nSet shell = CreateObject(\"WScript.Shell\")\nshell.Run \"powershell.exe -NoProfile -Command Get-Date\", 1, False",
+              "matched_text": "Set shell = CreateObject(\"WScript.Shell\")",
+              "evidence_role": "wscript_shell_creation",
+              "variable": "shell"
+            },
+            {
+              "field": "consumer.script_text",
+              "value": "Dim shell\nSet shell = CreateObject(\"WScript.Shell\")\nshell.Run \"powershell.exe -NoProfile -Command Get-Date\", 1, False",
+              "matched_text": "shell.Run \"powershell.exe -NoProfile -Command Get-Date\", 1, False",
+              "evidence_role": "wscript_shell_call",
+              "method": "run",
+              "variable": "shell",
+              "execution_target": "powershell.exe",
+              "shell_name": "powershell.exe",
+              "command_literal": "\"powershell.exe -NoProfile -Command Get-Date\""
+            }
+          ],
+          "data_status": "complete",
+          "data_quality": "complete",
+          "rule_name": "VBScript gọi shell",
+          "input_fields": [
+            "consumer.script_text",
+            "consumer.scripting_engine"
+          ]
+        }
+      ]
+    }
+  ],
+  "subscription_ids": [
+    "S002",
+    "S004",
+    "S005",
+    "S007",
+    "S008",
+    "S009",
+    "S010",
+    "S011",
+    "S012",
+    "S014",
+    "S015",
+    "S016",
+    "S019",
+    "S021",
+    "S022",
+    "S024"
+  ],
+  "run_id": "89a18283fdfd49e39f573f9d2e72da35"
+}

@@ -2,7 +2,7 @@
 
 import argparse
 import copy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import os
@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 
 
 def canonical_json(value) -> str:
@@ -70,6 +71,30 @@ def normalize_timestamp(value: str) -> str:
     return utc.isoformat(timespec="seconds")[:-6] + (fraction or "") + "Z"
 
 
+def creator_fields(item):
+    """Giữ SID nhị phân trong raw, chỉ chuyển đổi khi cấu trúc hợp lệ."""
+    props = item.get("properties") or {}
+    if not isinstance(props, dict):
+        raise ValueError("properties phải là đối tượng")
+    raw = item.get("creator_sid") or item.get("CreatorSID") or item.get("creator_sid_raw") or props.get("CreatorSID")
+    sid = None
+    if isinstance(raw, str) and re.fullmatch(r"S-1-\d+(?:-\d+){1,15}", raw.strip(), re.I):
+        parts = raw.strip().split("-")[2:]
+        if all(len(n) <= 15 for n in parts) and int(parts[0]) < 2**48 and all(
+                int(n) < 2**32 for n in parts[1:]):
+            sid = "S-1-" + "-".join(str(int(n)) for n in parts)
+    elif isinstance(raw, list) and 8 <= len(raw) <= 68 and all(type(n) is int and 0 <= n < 256 for n in raw):
+        b = bytes(raw)
+        if b[0] == 1 and b[1] > 0 and len(b) == 8 + b[1] * 4:
+            parts = [int.from_bytes(b[2:8], "big")]
+            parts.extend(int.from_bytes(b[i:i+4], "little") for i in range(8, len(b), 4))
+            sid = "S-1-" + "-".join(map(str, parts))
+    account = text_value(item.get("creator_account") or props.get("creator_account"), "creator_account")
+    path = text_value(item.get("path"), "path")
+    return {"creator_sid": sid, "creator_account": (account or "").strip() or None,
+            "path_key": path.strip().replace("/", "\\").casefold() if path else None}
+
+
 def normalize_component(component, kind: str):
     """Ánh xạ các trường WMI đã biết; giữ thành phần gốc trong trường raw."""
     if component is None:
@@ -88,10 +113,13 @@ def normalize_component(component, kind: str):
             "path": "path", "identity": "identity",
         },
     }
-    result = {}
+    result = creator_fields(component)
     for target, original in mappings[kind].items():
         value = component.get(target, component.get(original))
-        result[target] = text_value(value, f"{kind}.{target}")
+        value = text_value(value, f"{kind}.{target}")
+        if target in ("identity", "path", "name", "type", "event_namespace", "query_language"):
+            value = (value or "").strip() or None
+        result[target] = value
     if kind == "filter":
         result["event_namespace"] = normalize_namespace(result["event_namespace"])
     return result
@@ -104,7 +132,7 @@ def normalize_subscription(record: dict, namespace=None, computer=None) -> dict:
     scope = normalize_namespace(record.get("namespace", namespace))
     if scope is None:
         raise ValueError("Subscription thiếu namespace")
-    host = text_value(record.get("computer", computer), "computer")
+    host = (text_value(record.get("computer", computer), "computer") or "").strip() or None
     event_filter = normalize_component(record.get("filter"), "filter")
     consumer = normalize_component(record.get("consumer"), "consumer")
     binding = record.get("binding")
@@ -115,19 +143,26 @@ def normalize_subscription(record: dict, namespace=None, computer=None) -> dict:
         "path", "identity", "filter_identity", "consumer_identity",
     )
     normalized_binding = {
-        field: text_value(binding.get(field), f"binding.{field}")
+        field: (text_value(binding.get(field), f"binding.{field}") or "").strip() or None
         for field in binding_fields
     }
+    normalized_binding.update(creator_fields(binding))
     missing = [name for name, value in (("filter", event_filter), ("consumer", consumer))
                if value is None]
     subscription_id = text_value(record.get("subscription_id"), "subscription_id")
     id_origin = "input"
-    if not subscription_id:
-        # Khi thiếu ID, tạo ID từ nội dung. Nội dung thay đổi có thể làm ID thay đổi.
+    if not subscription_id or not subscription_id.strip():
+        # Ưu tiên cùng định danh COM như Collector, độc lập với tên tài khoản tra cứu.
+        identity = normalized_binding.get("identity")
         identity_data = {"computer": host, "namespace": scope, "record": record}
-        subscription_id = hashlib.sha256(canonical_json(identity_data).encode("utf-8")).hexdigest()
+        subscription_id = hashlib.sha256((identity.casefold() if identity else canonical_json(identity_data)).encode("utf-8")).hexdigest()
         id_origin = "generated_from_content"
     return {
+        "format_version": "1.1",
+        "data_quality": "incomplete" if missing else (
+            "complete" if event_filter["name"] and event_filter["query"] and consumer["name"]
+            and consumer["type"] and all(any(normalized_binding[k + suffix] for suffix in ("", "_identity", "_path"))
+                                         for k in ("filter", "consumer")) else "partial"),
         "subscription_id": subscription_id, "id_origin": id_origin,
         "computer": host, "namespace": scope,
         "filter": event_filter, "consumer": consumer, "binding": normalized_binding,
@@ -145,7 +180,17 @@ def normalize_event(record: dict) -> dict:
         raise ValueError("event_data phải là danh sách")
     data = {}
     unnamed_data = []
-    for field in fields:
+    user_fields = record.get("user_data", [])
+    if "user_data" not in record and record.get("user_data_xml"):
+        try:
+            root = ET.fromstring(text_value(record["user_data_xml"], "user_data_xml"))
+        except ET.ParseError as exc:
+            raise ValueError("UserData XML không hợp lệ") from exc
+        user_fields = [{"name": node.tag.split("}")[-1], "value": node.text}
+                       for node in root.iter() if node is not root and not len(node)]
+    if not isinstance(user_fields, list):
+        raise ValueError("user_data phải là danh sách")
+    for field in fields + user_fields:
         if not isinstance(field, dict) or "value" not in field:
             raise ValueError("Mỗi phần tử event_data phải có trường value")
         name = text_value(field.get("name"), "event_data.name")
@@ -162,7 +207,11 @@ def normalize_event(record: dict) -> dict:
     execution = record.get("execution", {})
     if not isinstance(execution, dict):
         raise ValueError("execution phải là đối tượng")
+    utc = normalize_timestamp(record.get("time_created"))
+    local = datetime.fromisoformat(utc.replace("Z", "+00:00")).astimezone(timezone(timedelta(hours=7)))
     return {
+        "time_created_local": local.isoformat(),
+        "marker_present": record.get("marker_present") is True,
         "event_uid": event_uid, "id_origin": id_origin,
         "source": text_value(record.get("source"), "source"),
         "channel": text_value(record.get("channel"), "channel"),
@@ -172,7 +221,7 @@ def normalize_event(record: dict) -> dict:
         "record_id": integer_value(record.get("record_id"), "record_id"),
         "level": integer_value(record.get("level"), "level"),
         "version": integer_value(record.get("version"), "version"),
-        "time_created": normalize_timestamp(record.get("time_created")),
+        "time_created": utc,
         "execution": copy.deepcopy(execution),
         "system_user_sid": text_value(record.get("system_user_sid"), "system_user_sid"),
         "data": data, "unnamed_data": unnamed_data,
@@ -207,7 +256,7 @@ def normalize_data(wmi_data=None, eventlog_data=None) -> dict:
     # Kiểm tra dữ liệu truyền trực tiếp vào hàm cũng tương thích với JSON.
     canonical_json([wmi_data, eventlog_data])
     result = {
-        "format_version": "1.0", "normalization_status": "ok",
+        "format_version": "1.1", "normalization_status": "ok",
         "normalized_at": datetime.now(timezone.utc).isoformat(),
         "subscriptions": [], "events": [], "collection_metadata": {},
         "issues": [], "rejected_records": [],
@@ -237,6 +286,18 @@ def normalize_data(wmi_data=None, eventlog_data=None) -> dict:
                     "message": f"Kiểm tra collection_metadata.{source}.sources",
                     "channel": report.get("channel"), "status": report.get("status"),
                 })
+        window = None
+        if source == "eventlog" and ("window_start" in metadata or "window_end" in metadata):
+            try:
+                start, end = (datetime.fromisoformat(normalize_timestamp(metadata.get(k)).replace("Z", "+00:00"))
+                              for k in ("window_start", "window_end"))
+                if start >= end:
+                    raise ValueError("Khoảng thời gian truy vấn không hợp lệ")
+                window = (start, end)
+            except (ValueError, OverflowError) as exc:
+                result["issues"].append({"source": source, "code": "invalid_window", "message": str(exc)})
+        seen = set()
+        duplicates = 0
         for index, record in enumerate(records):
             try:
                 if source == "wmi":
@@ -245,6 +306,16 @@ def normalize_data(wmi_data=None, eventlog_data=None) -> dict:
                     )
                 else:
                     normalized = normalize_event(record)
+                    signature = canonical_json(record)
+                    if signature in seen:
+                        duplicates += 1
+                        metadata["duplicate_count"] = duplicates
+                        continue
+                    seen.add(signature)
+                    moment = datetime.fromisoformat(normalized["time_created"].replace("Z", "+00:00"))
+                    if window and not window[0] <= moment <= window[1]:
+                        result["issues"].append({"source": source, "code": "outside_window", "index": index,
+                                                 "message": "Sự kiện nằm ngoài cửa sổ truy vấn"})
                 result[key].append(normalized)
                 if source == "wmi":
                     for component_name, fields in (("filter", ("name", "query")),
@@ -262,7 +333,7 @@ def normalize_data(wmi_data=None, eventlog_data=None) -> dict:
                         "source": source, "index": index, "code": "incomplete_subscription",
                         "message": "Đối tượng bị thiếu: " + ", ".join(normalized["missing_objects"]),
                     })
-            except (ValueError, TypeError) as exc:
+            except (ValueError, TypeError, OverflowError) as exc:
                 issue = {"source": source, "index": index,
                          "code": "invalid_record", "message": str(exc)}
                 result["issues"].append(issue)
@@ -345,4 +416,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
     raise SystemExit(main())

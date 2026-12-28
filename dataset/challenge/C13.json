@@ -1,0 +1,59 @@
+{
+  "subscriptions": [
+    {
+      "subscription_id": "C13",
+      "computer": "LAB-A",
+      "namespace": "root\\subscription",
+      "filter": {
+        "name": "WatchC13",
+        "query": "SELECT * FROM Win32_ComputerShutdownEvent",
+        "query_language": "WQL",
+        "event_namespace": "root\\cimv2",
+        "creator_sid": "S-1-5-18",
+        "path": "root\\subscription:__EventFilter.Name=\"WatchC13\""
+      },
+      "consumer": {
+        "name": "AuditC13",
+        "type": "LogFileEventConsumer",
+        "creator_sid": "S-1-5-18",
+        "path": "root\\subscription:LogFileEventConsumer.Name=\"AuditC13\""
+      },
+      "binding": {
+        "filter": "WatchC13",
+        "consumer": "AuditC13",
+        "creator_sid": "S-1-5-18",
+        "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC13\"",
+        "consumer_path": "root\\subscription:LogFileEventConsumer.Name=\"AuditC13\""
+      }
+    }
+  ],
+  "eventlogs": {
+    "window_start": "2026-01-01T09:00:00Z",
+    "window_end": "2026-01-01T11:00:00Z",
+    "events": [
+      {
+        "event_id": 21,
+        "record_id": 13,
+        "source": "sysmon",
+        "provider": "Microsoft-Windows-Sysmon",
+        "channel": "Microsoft-Windows-Sysmon/Operational",
+        "computer": "LAB-A",
+        "time_created": "2026-01-01T10:00:00Z",
+        "event_data": [
+          {
+            "name": "Operation",
+            "value": "Created"
+          },
+          {
+            "name": "Filter",
+            "value": "root\\subscription:__EventFilter.Name=\"WatchC13\""
+          },
+          {
+            "name": "Consumer",
+            "value": "root\\subscription:LogFileEventConsumer.Name=\"AuditC13\""
+          }
+        ]
+      }
+    ]
+  }
+}

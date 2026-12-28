@@ -1,0 +1,9 @@
+﻿subscription_id,label,predicted_alert,outcome,expected_rule_ids,predicted_rule_ids,data_status,normalization_status,detector_status,unanalysed_forms
+S001,suspicious,True,TP,"[""R03""]","[""R03""]",complete,ok,ok,[]
+S003,suspicious,True,TP,"[""R02"", ""R03""]","[""R02"", ""R03""]",complete,ok,ok,[]
+S006,suspicious,True,TP,"[""R03""]","[""R03""]",complete,ok,ok,[]
+S013,benign,False,TN,[],[],complete,ok,ok,"[{""field"": ""consumer.command_line"", ""reason"": ""Nội dung PowerShell -Command là script động, không được phân tích R03."", ""rule_id"": ""R03""}]"
+S017,benign,False,TN,[],[],complete,ok,ok,"[{""field"": ""consumer.script_text"", ""rule_id"": ""R03"", ""reason"": ""R03 không suy ra đích thực thi từ consumer.script_text hoặc script động.""}]"
+S018,benign,False,TN,[],[],complete,ok,ok,[]
+S020,benign,False,TN,[],[],complete,ok,ok,[]
+S023,suspicious,True,TP,"[""R03""]","[""R03""]",incomplete,ok,partial,"[{""field"": ""consumer.script_file_name"", ""reason"": ""R04 cần script_text; Detector không mở ScriptFileName trên máy chạy để suy ra nội dung script."", ""rule_id"": ""R04""}]"

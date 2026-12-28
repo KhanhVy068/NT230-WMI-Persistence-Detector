@@ -538,7 +538,7 @@ class TestEngineReport(unittest.TestCase):
         before = copy.deepcopy(bundle)
         report = engine.analyze_normalized(bundle)
         self.assertEqual(bundle, before)
-        self.assertEqual(report["enabled_rule_ids"], ["R01", "R02", "R03", "R04"])
+        self.assertEqual(report["enabled_rule_ids"], ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09"])
         self.assertEqual(report["not_implemented_rule_ids"], [])
         self.assertIn("R04", report["rule_scope"])
         self.assertEqual(report["summary"]["subscriptions"], len(report["analyses"]))
@@ -633,7 +633,7 @@ class TestDetectorCommandLine(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8"))
         report = json.loads(output_path.read_text(encoding="utf-8"))
-        self.assertEqual(report["enabled_rule_ids"], ["R01", "R02", "R03", "R04"])
+        self.assertEqual(report["enabled_rule_ids"], ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09"])
         self.assertEqual([alert["rule_id"] for alert in report["alerts"]], ["R01", "R02"])
         self.assertEqual(report["summary"]["subscriptions_with_alerts"], 1)
         self.assertEqual(report["summary"]["alerts"], 2)
@@ -700,6 +700,33 @@ class TestDetectorCommandLine(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 1)
         self.assertEqual(source.read_bytes(), before_source)
+
+
+
+class TestD12Context(unittest.TestCase):
+    def check_case(self, number, policy=None):
+        from integration.pipeline import scan_offline
+        raw = json.loads((Path(__file__).resolve().parents[1] / "dataset" / "challenge" /
+                          f"C{number:02}.json").read_text(encoding="utf-8"))
+        bundle = scan_offline(raw)["normalized"]
+        from detector.engine import analyze_normalized
+        return analyze_normalized(bundle, policy)["analyses"][0]["rule_results"]
+
+    def test_positive_and_control(self):
+        for rule, pos, neg in [("R05",1,2),("R06",3,4),("R07",5,6),("R08",7,8),("R09",11,12)]:
+            with self.subTest(rule=rule):
+                self.assertEqual(self.check_case(pos)[rule]["status"], "matched")
+                self.assertEqual(self.check_case(neg)[rule]["status"], "not_matched")
+
+    def test_policy(self):
+        self.assertEqual(self.check_case(1, {"storage":["root/vendor"]})["R05"]["status"], "not_matched")
+        self.assertEqual(self.check_case(6, {"creators":["S-1-5-19"]})["R07"]["status"], "matched")
+
+    def test_correlation_controls(self):
+        for number in (13,14,15):
+            self.assertEqual(self.check_case(number)["R09"]["status"], "not_matched")
+        for number in (9,10):
+            self.assertEqual(self.check_case(number)["R08"]["status"], "insufficient_data")
 
 
 if __name__ == "__main__":

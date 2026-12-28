@@ -24,7 +24,5 @@
     "creator_sid": "S-1-5-18",
     "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC24\"",
     "consumer_path": "root\\subscription:ActiveScriptEventConsumer.Name=\"AuditC24\""
-  },
-  "resolution_status": "complete",
-  "missing_objects": []
+  }
 }

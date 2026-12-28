@@ -1,0 +1,562 @@
+{
+  "format_version": "1.1",
+  "report_type": "wmi_subscription_detection",
+  "input_format_version": "1.1",
+  "detector_status": "ok",
+  "enabled_rule_ids": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09"
+  ],
+  "not_implemented_rule_ids": [],
+  "rule_scope": {
+    "R05": {
+      "name": "Phạm vi namespace",
+      "description": "Ngoài baseline và có hành động thực thi",
+      "inputs": [
+        "namespace",
+        "filter.event_namespace",
+        "consumer.type"
+      ],
+      "severity": "medium",
+      "limitations": "Chính sách cục bộ",
+      "false_positive": "Namespace nhà cung cấp"
+    },
+    "R06": {
+      "name": "Điều kiện WQL",
+      "description": "Theo dõi thay đổi instance với chu kỳ ngắn",
+      "inputs": [
+        "filter.query",
+        "filter.query_language"
+      ],
+      "severity": "medium",
+      "limitations": "Chỉ nhận cú pháp WQL tĩnh",
+      "false_positive": "Giám sát hiệu năng"
+    },
+    "R07": {
+      "name": "Chủ thể tạo",
+      "description": "SID khác nhau hoặc ngoài baseline đã cấp",
+      "inputs": [
+        "filter.creator_sid",
+        "consumer.creator_sid",
+        "binding.creator_sid",
+        "creator_account"
+      ],
+      "severity": "medium",
+      "limitations": "SID nhóm có thể đại diện nhiều người",
+      "false_positive": "Quản trị ủy quyền"
+    },
+    "R08": {
+      "name": "Liên kết và hành động",
+      "description": "Kích hoạt thường xuyên gắn với thực thi",
+      "inputs": [
+        "binding",
+        "filter.query",
+        "consumer.type"
+      ],
+      "severity": "medium",
+      "limitations": "Không biết ý định",
+      "false_positive": "Tác vụ bảo trì"
+    },
+    "R09": {
+      "name": "Đăng ký trong Sysmon",
+      "description": "Log tạo liên kết xác nhận cấu hình đã có dấu hiệu rủi ro",
+      "inputs": [
+        "events",
+        "computer",
+        "namespace",
+        "filter.path",
+        "consumer.path",
+        "window_start",
+        "window_end"
+      ],
+      "severity": "medium",
+      "limitations": "Không chứng minh thực thi",
+      "false_positive": "Triển khai phần mềm hợp lệ"
+    },
+    "R01": {
+      "supported_execution_form": "PowerShell được gọi trực tiếp ở consumer.command_line với tham số đầy đủ -EncodedCommand trước -Command, -File hoặc --%.",
+      "not_analyzed_execution_forms": [
+        "PowerShell được gọi gián tiếp qua cmd.exe /c, shell wrapper hoặc process trung gian.",
+        "PowerShell nằm trong consumer.script_text hoặc script_file_name.",
+        "Tham số hoặc executable được dựng động, obfuscate, hay không thể tách token an toàn."
+      ],
+      "safety": "Detector chỉ phân tích văn bản; không chạy hoặc giải mã command/script.",
+      "name": "PowerShell EncodedCommand",
+      "inputs": [
+        "consumer.command_line"
+      ],
+      "severity": "medium",
+      "false_positive": "Tự động hóa dùng mã hóa",
+      "description": "PowerShell được gọi trực tiếp ở consumer.command_line với tham số đầy đủ -EncodedCommand trước -Command, -File hoặc --%.",
+      "limitations": [
+        "PowerShell được gọi gián tiếp qua cmd.exe /c, shell wrapper hoặc process trung gian.",
+        "PowerShell nằm trong consumer.script_text hoặc script_file_name.",
+        "Tham số hoặc executable được dựng động, obfuscate, hay không thể tách token an toàn."
+      ]
+    },
+    "R02": {
+      "supported_execution_form": "PowerShell được gọi trực tiếp ở consumer.command_line với tham số đầy đủ -WindowStyle và giá trị Hidden trước -Command, -File hoặc --%.",
+      "not_analyzed_execution_forms": [
+        "PowerShell được gọi gián tiếp qua cmd.exe /c, shell wrapper hoặc process trung gian.",
+        "PowerShell nằm trong consumer.script_text hoặc script_file_name.",
+        "Tham số hoặc executable được dựng động, obfuscate, hay không thể tách token an toàn."
+      ],
+      "safety": "Detector chỉ phân tích văn bản; không chạy command/script.",
+      "name": "PowerShell Hidden",
+      "inputs": [
+        "consumer.command_line"
+      ],
+      "severity": "medium",
+      "false_positive": "Bảo trì chạy nền",
+      "description": "PowerShell được gọi trực tiếp ở consumer.command_line với tham số đầy đủ -WindowStyle và giá trị Hidden trước -Command, -File hoặc --%.",
+      "limitations": [
+        "PowerShell được gọi gián tiếp qua cmd.exe /c, shell wrapper hoặc process trung gian.",
+        "PowerShell nằm trong consumer.script_text hoặc script_file_name.",
+        "Tham số hoặc executable được dựng động, obfuscate, hay không thể tách token an toàn."
+      ]
+    },
+    "R03": {
+      "supported_execution_sources": [
+        "consumer.executable_path của CommandLineEventConsumer.",
+        "Executable trực tiếp tĩnh trong consumer.command_line.",
+        "Script path sau PowerShell -File.",
+        "File chương trình/batch tĩnh ngay sau cmd.exe /c.",
+        "Script path tĩnh truyền cho cscript.exe hoặc wscript.exe.",
+        "consumer.script_file_name của ActiveScriptEventConsumer."
+      ],
+      "recognized_path_groups": {
+        "Temp": "Thành phần thư mục Temp chính xác, hoặc %TEMP% / %TMP%.",
+        "AppData": "Thành phần AppData chính xác, hoặc %APPDATA% / %LOCALAPPDATA%.",
+        "Downloads": "Thành phần Downloads chính xác, hoặc %USERPROFILE%\\Downloads.",
+        "Users\\Public": "Cặp thành phần Users\\Public chính xác, hoặc %PUBLIC%."
+      },
+      "not_analyzed_execution_forms": [
+        "PowerShell -Command, consumer.script_text, command wrapper và chuỗi dựng động.",
+        "Path tương đối/bare, biến môi trường chưa biết, hoặc command line không tách token an toàn.",
+        "Cú pháp cmd.exe /c hoặc cscript/wscript phức tạp không có script/file tĩnh xác định được."
+      ],
+      "conclusion_limit": "Match chỉ nói đích thực thi được cấu hình nằm trong nhóm path lab; không xác minh file tồn tại, quyền ghi hoặc việc thực thi thực tế.",
+      "safety": "Detector chỉ phân tích văn bản theo ngữ nghĩa Windows và không dùng filesystem/môi trường của máy chạy Detector.",
+      "name": "Đường dẫn thực thi",
+      "inputs": [
+        "consumer.command_line",
+        "consumer.executable_path",
+        "consumer.script_file_name"
+      ],
+      "severity": "medium",
+      "false_positive": "Trình cài đặt tạm",
+      "description": "Match chỉ nói đích thực thi được cấu hình nằm trong nhóm path lab; không xác minh file tồn tại, quyền ghi hoặc việc thực thi thực tế.",
+      "limitations": [
+        "PowerShell -Command, consumer.script_text, command wrapper và chuỗi dựng động.",
+        "Path tương đối/bare, biến môi trường chưa biết, hoặc command line không tách token an toàn.",
+        "Cú pháp cmd.exe /c hoặc cscript/wscript phức tạp không có script/file tĩnh xác định được."
+      ]
+    },
+    "R04": {
+      "supported_vbscript_forms": [
+        "Gán tĩnh Set <biến> = CreateObject(\"WScript.Shell\").",
+        "Lời gọi <cùng biến>.Run hoặc <cùng biến>.Exec với đối số lệnh đầu tiên là string literal tĩnh.",
+        "Shell đích tĩnh: cmd/cmd.exe, powershell/powershell.exe hoặc pwsh/pwsh.exe."
+      ],
+      "not_analyzed_execution_forms": [
+        "JScript hoặc scripting_engine không phải VBScript.",
+        "CreateObject/Run/Exec dựng động, gọi trực tiếp không qua biến, nhiều câu lệnh trên một dòng, line-continuation hoặc biểu thức ghép/biến.",
+        "Nội dung chỉ có consumer.script_file_name; Detector không mở file đó trên máy chạy để suy ra script."
+      ],
+      "safety": "Detector chỉ đọc script_text như dữ liệu; không chạy script hay command trong script.",
+      "name": "VBScript gọi shell",
+      "inputs": [
+        "consumer.script_text",
+        "consumer.scripting_engine"
+      ],
+      "severity": "medium",
+      "false_positive": "Đăng nhập nội bộ",
+      "description": "Biến WScript.Shell gọi Run hoặc Exec với shell tĩnh.",
+      "limitations": [
+        "JScript hoặc scripting_engine không phải VBScript.",
+        "CreateObject/Run/Exec dựng động, gọi trực tiếp không qua biến, nhiều câu lệnh trên một dòng, line-continuation hoặc biểu thức ghép/biến.",
+        "Nội dung chỉ có consumer.script_file_name; Detector không mở file đó trên máy chạy để suy ra script."
+      ]
+    }
+  },
+  "upstream": {
+    "normalization_status": "ok",
+    "issues": [],
+    "counts": {
+      "subscriptions": 1,
+      "events": 1,
+      "rejected_records": 0,
+      "issues": 0
+    }
+  },
+  "analyses": [
+    {
+      "subscription_id": "C11",
+      "computer": "LAB-A",
+      "namespace": "root\\subscription",
+      "resolution_status": "complete",
+      "data_status": "complete",
+      "unavailable_fields": [],
+      "binding_observed": true,
+      "relationship_issue": null,
+      "risk_detected": true,
+      "execution_status": "unconfirmed",
+      "matched_rule_ids": [
+        "R06",
+        "R08",
+        "R09"
+      ],
+      "rule_results": {
+        "R01": {
+          "rule_id": "R01",
+          "status": "not_applicable",
+          "reason": "Executable trực tiếp trong consumer.command_line không phải PowerShell.",
+          "evidence": [],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        },
+        "R02": {
+          "rule_id": "R02",
+          "status": "not_applicable",
+          "reason": "Executable trực tiếp trong consumer.command_line không phải PowerShell.",
+          "evidence": [],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        },
+        "R03": {
+          "rule_id": "R03",
+          "status": "not_applicable",
+          "reason": "Không có đích thực thi tĩnh thuộc dạng R03 hỗ trợ để kết luận.",
+          "evidence": [],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        },
+        "R04": {
+          "rule_id": "R04",
+          "status": "not_applicable",
+          "reason": "R04 chỉ áp dụng cho ActiveScriptEventConsumer có script_text VBScript.",
+          "evidence": [],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        },
+        "R05": {
+          "rule_id": "R05",
+          "status": "not_matched",
+          "reason": "Chưa đủ tổ hợp namespace khác thường và Consumer thực thi.",
+          "evidence": [
+            {
+              "field": "namespace",
+              "value": "root\\subscription",
+              "matched_text": "root\\subscription"
+            },
+            {
+              "field": "event_namespace",
+              "value": "root\\cimv2",
+              "matched_text": "root\\cimv2"
+            },
+            {
+              "field": "consumer",
+              "value": "CommandLineEventConsumer",
+              "matched_text": "CommandLineEventConsumer"
+            }
+          ],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        },
+        "R06": {
+          "rule_id": "R06",
+          "status": "matched",
+          "reason": "Thăm dò thay đổi instance mỗi 5 giây hoặc nhanh hơn.",
+          "evidence": [
+            {
+              "field": "query",
+              "value": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'",
+              "matched_text": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'"
+            },
+            {
+              "field": "event_class",
+              "value": "__InstanceModificationEvent",
+              "matched_text": "__InstanceModificationEvent"
+            },
+            {
+              "field": "target_class",
+              "value": "Win32_Processor",
+              "matched_text": "Win32_Processor"
+            }
+          ],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        },
+        "R07": {
+          "rule_id": "R07",
+          "status": "not_matched",
+          "reason": "SID nhất quán, chưa thấy vi phạm được xác nhận.",
+          "evidence": [
+            {
+              "field": "filter",
+              "value": "('S-1-5-18', None)",
+              "matched_text": "('S-1-5-18', None)"
+            },
+            {
+              "field": "consumer",
+              "value": "('S-1-5-18', None)",
+              "matched_text": "('S-1-5-18', None)"
+            },
+            {
+              "field": "binding",
+              "value": "('S-1-5-18', None)",
+              "matched_text": "('S-1-5-18', None)"
+            }
+          ],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        },
+        "R08": {
+          "rule_id": "R08",
+          "status": "matched",
+          "reason": "Timer hoặc thăm dò nhanh liên kết với Consumer thực thi.",
+          "evidence": [
+            {
+              "field": "query",
+              "value": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'",
+              "matched_text": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'"
+            },
+            {
+              "field": "consumer",
+              "value": "CommandLineEventConsumer",
+              "matched_text": "CommandLineEventConsumer"
+            },
+            {
+              "field": "binding",
+              "value": "AuditC11",
+              "matched_text": "AuditC11"
+            }
+          ],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        },
+        "R09": {
+          "rule_id": "R09",
+          "status": "matched",
+          "reason": "Sysmon 21 ghi tạo liên kết cùng định danh. Chỉ xác nhận cấu hình.",
+          "evidence": [
+            {
+              "field": "computer",
+              "value": "lab-a",
+              "matched_text": "lab-a"
+            },
+            {
+              "field": "filter_path",
+              "value": "root\\subscription:__eventfilter.name=\"watchc11\"",
+              "matched_text": "root\\subscription:__eventfilter.name=\"watchc11\""
+            },
+            {
+              "field": "consumer_path",
+              "value": "root\\subscription:commandlineeventconsumer.name=\"auditc11\"",
+              "matched_text": "root\\subscription:commandlineeventconsumer.name=\"auditc11\""
+            },
+            {
+              "field": "events",
+              "value": "[('69ba239c8f5200d891688fa6b64a1be4895cb00e41ff0525240e629f6eea80a6', '2026-01-01T10:00:00Z')]",
+              "matched_text": "[('69ba239c8f5200d891688fa6b64a1be4895cb00e41ff0525240e629f6eea80a6', '2026-01-01T10:00:00Z')]"
+            }
+          ],
+          "notes": [],
+          "unavailable_fields": [],
+          "unanalysed_forms": []
+        }
+      },
+      "unanalysed_forms": []
+    }
+  ],
+  "alerts": [
+    {
+      "format_version": "1.1",
+      "alert_id": "ALR-dabdeb8cacb68b722f0836f079dae7ad6faee6e06b28e3f0ae703f27658a62ff",
+      "rule_id": "R06",
+      "subscription_id": "C11",
+      "computer": "LAB-A",
+      "namespace": "root\\subscription",
+      "severity": "medium",
+      "reason": "Thăm dò thay đổi instance mỗi 5 giây hoặc nhanh hơn.",
+      "evidence": [
+        {
+          "field": "query",
+          "value": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'",
+          "matched_text": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'"
+        },
+        {
+          "field": "event_class",
+          "value": "__InstanceModificationEvent",
+          "matched_text": "__InstanceModificationEvent"
+        },
+        {
+          "field": "target_class",
+          "value": "Win32_Processor",
+          "matched_text": "Win32_Processor"
+        }
+      ],
+      "data_status": "complete",
+      "data_quality": "complete",
+      "rule_name": "Điều kiện WQL",
+      "input_fields": [
+        "filter.query",
+        "filter.query_language"
+      ]
+    },
+    {
+      "format_version": "1.1",
+      "alert_id": "ALR-0badf848ff7191e131438c0b9471406e94e6bb49717e5b7246d18c49636db5de",
+      "rule_id": "R08",
+      "subscription_id": "C11",
+      "computer": "LAB-A",
+      "namespace": "root\\subscription",
+      "severity": "medium",
+      "reason": "Timer hoặc thăm dò nhanh liên kết với Consumer thực thi.",
+      "evidence": [
+        {
+          "field": "query",
+          "value": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'",
+          "matched_text": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'"
+        },
+        {
+          "field": "consumer",
+          "value": "CommandLineEventConsumer",
+          "matched_text": "CommandLineEventConsumer"
+        },
+        {
+          "field": "binding",
+          "value": "AuditC11",
+          "matched_text": "AuditC11"
+        }
+      ],
+      "data_status": "complete",
+      "data_quality": "complete",
+      "rule_name": "Liên kết và hành động",
+      "input_fields": [
+        "binding",
+        "filter.query",
+        "consumer.type"
+      ]
+    },
+    {
+      "format_version": "1.1",
+      "alert_id": "ALR-806ca6ba45da8a91ff72f57ab832c03eb87e3e77afe95bd2cb14245efe8315c8",
+      "rule_id": "R09",
+      "subscription_id": "C11",
+      "computer": "LAB-A",
+      "namespace": "root\\subscription",
+      "severity": "medium",
+      "reason": "Sysmon 21 ghi tạo liên kết cùng định danh. Chỉ xác nhận cấu hình.",
+      "evidence": [
+        {
+          "field": "computer",
+          "value": "lab-a",
+          "matched_text": "lab-a"
+        },
+        {
+          "field": "filter_path",
+          "value": "root\\subscription:__eventfilter.name=\"watchc11\"",
+          "matched_text": "root\\subscription:__eventfilter.name=\"watchc11\""
+        },
+        {
+          "field": "consumer_path",
+          "value": "root\\subscription:commandlineeventconsumer.name=\"auditc11\"",
+          "matched_text": "root\\subscription:commandlineeventconsumer.name=\"auditc11\""
+        },
+        {
+          "field": "events",
+          "value": "[('69ba239c8f5200d891688fa6b64a1be4895cb00e41ff0525240e629f6eea80a6', '2026-01-01T10:00:00Z')]",
+          "matched_text": "[('69ba239c8f5200d891688fa6b64a1be4895cb00e41ff0525240e629f6eea80a6', '2026-01-01T10:00:00Z')]"
+        }
+      ],
+      "data_status": "complete",
+      "data_quality": "complete",
+      "rule_name": "Đăng ký trong Sysmon",
+      "input_fields": [
+        "events",
+        "computer",
+        "namespace",
+        "filter.path",
+        "consumer.path",
+        "window_start",
+        "window_end"
+      ]
+    }
+  ],
+  "summary": {
+    "subscriptions": 1,
+    "subscriptions_with_alerts": 1,
+    "alerts": 3,
+    "incomplete_subscriptions": 0,
+    "r01_status_counts": {
+      "matched": 0,
+      "not_matched": 0,
+      "not_applicable": 1,
+      "insufficient_data": 0
+    },
+    "r02_status_counts": {
+      "matched": 0,
+      "not_matched": 0,
+      "not_applicable": 1,
+      "insufficient_data": 0
+    },
+    "r03_status_counts": {
+      "matched": 0,
+      "not_matched": 0,
+      "not_applicable": 1,
+      "insufficient_data": 0
+    },
+    "r04_status_counts": {
+      "matched": 0,
+      "not_matched": 0,
+      "not_applicable": 1,
+      "insufficient_data": 0
+    },
+    "r05_status_counts": {
+      "matched": 0,
+      "not_matched": 1,
+      "not_applicable": 0,
+      "insufficient_data": 0
+    },
+    "r06_status_counts": {
+      "matched": 1,
+      "not_matched": 0,
+      "not_applicable": 0,
+      "insufficient_data": 0
+    },
+    "r07_status_counts": {
+      "matched": 0,
+      "not_matched": 1,
+      "not_applicable": 0,
+      "insufficient_data": 0
+    },
+    "r08_status_counts": {
+      "matched": 1,
+      "not_matched": 0,
+      "not_applicable": 0,
+      "insufficient_data": 0
+    },
+    "r09_status_counts": {
+      "matched": 1,
+      "not_matched": 0,
+      "not_applicable": 0,
+      "insufficient_data": 0
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "subscription_id": "C16",
+  "computer": "LAB-A",
+  "namespace": "root\\subscription",
+  "filter": {
+    "name": "WatchC16",
+    "query": "SELECT * FROM __InstanceModificationEvent WITHIN 1 WHERE TargetInstance ISA 'Win32_Processor'",
+    "query_language": "WQL",
+    "event_namespace": "root\\cimv2",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:__EventFilter.Name=\"WatchC16\""
+  },
+  "consumer": {
+    "name": "AuditC16",
+    "type": "LogFileEventConsumer",
+    "creator_sid": "S-1-5-18",
+    "path": "root\\subscription:LogFileEventConsumer.Name=\"AuditC16\""
+  },
+  "binding": {
+    "filter": "WatchC16",
+    "consumer": "AuditC16",
+    "creator_sid": "S-1-5-18",
+    "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC16\"",
+    "consumer_path": "root\\subscription:LogFileEventConsumer.Name=\"AuditC16\""
+  }
+}

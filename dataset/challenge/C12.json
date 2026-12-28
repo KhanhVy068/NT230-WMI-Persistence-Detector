@@ -1,0 +1,60 @@
+{
+  "subscriptions": [
+    {
+      "subscription_id": "C12",
+      "computer": "LAB-A",
+      "namespace": "root\\subscription",
+      "filter": {
+        "name": "WatchC12",
+        "query": "SELECT * FROM __InstanceModificationEvent WITHIN 2 WHERE TargetInstance ISA 'Win32_Processor'",
+        "query_language": "WQL",
+        "event_namespace": "root\\cimv2",
+        "creator_sid": "S-1-5-18",
+        "path": "root\\subscription:__EventFilter.Name=\"WatchC12\""
+      },
+      "consumer": {
+        "name": "AuditC12",
+        "type": "CommandLineEventConsumer",
+        "creator_sid": "S-1-5-18",
+        "command_line": "audit.invalid",
+        "path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC12\""
+      },
+      "binding": {
+        "filter": "WatchC12",
+        "consumer": "AuditC12",
+        "creator_sid": "S-1-5-18",
+        "filter_path": "root\\subscription:__EventFilter.Name=\"WatchC12\"",
+        "consumer_path": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC12\""
+      }
+    }
+  ],
+  "eventlogs": {
+    "window_start": "2026-01-01T09:00:00Z",
+    "window_end": "2026-01-01T11:00:00Z",
+    "events": [
+      {
+        "event_id": 21,
+        "record_id": 12,
+        "source": "sysmon",
+        "provider": "Microsoft-Windows-Sysmon",
+        "channel": "Microsoft-Windows-Sysmon/Operational",
+        "computer": "LAB-B",
+        "time_created": "2026-01-01T10:00:00Z",
+        "event_data": [
+          {
+            "name": "Operation",
+            "value": "Created"
+          },
+          {
+            "name": "Filter",
+            "value": "root\\subscription:__EventFilter.Name=\"WatchC12\""
+          },
+          {
+            "name": "Consumer",
+            "value": "root\\subscription:CommandLineEventConsumer.Name=\"AuditC12\""
+          }
+        ]
+      }
+    ]
+  }
+}

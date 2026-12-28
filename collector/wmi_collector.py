@@ -56,6 +56,13 @@ try {
                 type = [string]$instance.Path_.Class
                 identity = Get-Identity $instance.Path_.Path $request.namespace
             }
+            # Dấu vân tay chỉ dùng để kiểm tra lại đúng instance trước khi xử lý.
+            try {
+                $sha = [System.Security.Cryptography.SHA256]::Create()
+                $rawText = [Text.Encoding]::UTF8.GetBytes($instance.GetObjectText_(0))
+                $row['instance_digest'] = [BitConverter]::ToString($sha.ComputeHash($rawText)).Replace('-', '')
+                $sha.Dispose()
+            } catch { $row['instance_digest'] = $null }
             foreach ($property in $instance.Properties_) {
                 # Đối tượng nhúng trong Consumer tùy chỉnh được biểu diễn bằng văn bản MOF.
                 if ($property.CIMType -eq 13 -and $null -ne $property.Value) {
@@ -64,6 +71,15 @@ try {
                     })
                 } else {
                     $row[$property.Name] = $property.Value
+                }
+            }
+            if ($null -ne $row['CreatorSID']) {
+                try {
+                    $sid = [System.Security.Principal.SecurityIdentifier]::new([byte[]]$row['CreatorSID'], 0)
+                    $row['creator_sid'] = $sid.Value
+                    $row['creator_account'] = $sid.Translate([System.Security.Principal.NTAccount]).Value
+                } catch {
+                    $row['creator_lookup_error'] = $_.Exception.Message
                 }
             }
             if ($request.class_name -eq '__FilterToConsumerBinding') {
@@ -162,6 +178,9 @@ def collect_filters(namespace: str, timeout: int = 60) -> list[dict]:
             "event_namespace": item.get("EventNamespace"),
             "path": item["path"],
             "identity": item["identity"],
+            "creator_sid_raw": item.get("CreatorSID"),
+            "creator_sid": item.get("creator_sid"),
+            "creator_account": item.get("creator_account"),
             "properties": item,
         })
     return filters
@@ -182,6 +201,9 @@ def collect_consumers(namespace: str, timeout: int = 60) -> list[dict]:
             "scripting_engine": item.get("ScriptingEngine"),
             "path": item["path"],
             "identity": item["identity"],
+            "creator_sid_raw": item.get("CreatorSID"),
+            "creator_sid": item.get("creator_sid"),
+            "creator_account": item.get("creator_account"),
             "properties": item,
         })
     return consumers
@@ -199,6 +221,9 @@ def collect_bindings(namespace: str, timeout: int = 60) -> list[dict]:
             "consumer_path": item["Consumer"],
             "filter_identity": item["filter_identity"],
             "consumer_identity": item["consumer_identity"],
+            "creator_sid_raw": item.get("CreatorSID"),
+            "creator_sid": item.get("creator_sid"),
+            "creator_account": item.get("creator_account"),
             "properties": item,
         })
     return bindings
@@ -208,18 +233,28 @@ def resolve_subscriptions(
     filters: list[dict], consumers: list[dict], bindings: list[dict]
 ) -> list[dict]:
     """Tạo một bản ghi cho mỗi Binding, giữ cả liên kết chưa đủ đối tượng."""
-    filters_by_id = {item["identity"]: item for item in filters}
-    consumers_by_id = {item["identity"]: item for item in consumers}
+    def unique_index(rows):
+        result = {}
+        for row in rows:
+            identity = row["identity"].strip().casefold()
+            if not identity or identity in result:
+                raise ValueError("Identity WMI rỗng hoặc trùng, không thể ghép duy nhất")
+            result[identity] = row
+        return result
+
+    filters_by_id = unique_index(filters)
+    consumers_by_id = unique_index(consumers)
+    unique_index(bindings)
     subscriptions = []
     for binding in bindings:
-        event_filter = filters_by_id.get(binding["filter_identity"])
-        consumer = consumers_by_id.get(binding["consumer_identity"])
+        event_filter = filters_by_id.get(binding["filter_identity"].strip().casefold())
+        consumer = consumers_by_id.get(binding["consumer_identity"].strip().casefold())
         missing = []
         if event_filter is None:
             missing.append("filter")
         if consumer is None:
             missing.append("consumer")
-        subscription_id = hashlib.sha256(binding["identity"].encode("utf-8")).hexdigest()
+        subscription_id = hashlib.sha256(binding["identity"].strip().casefold().encode("utf-8")).hexdigest()
         subscriptions.append({
             "subscription_id": subscription_id,
             "filter": event_filter,
@@ -243,14 +278,19 @@ def collect_subscriptions(namespace: str = DEFAULT_NAMESPACE, timeout: int = 60)
     consumers = collect_consumers(namespace, timeout)
     bindings = collect_bindings(namespace, timeout)
     subscriptions = resolve_subscriptions(filters, consumers, bindings)
+    orphans = {}
+    for kind, rows in (("filter", filters), ("consumer", consumers)):
+        linked = {b[kind + "_identity"].strip().casefold() for b in bindings}
+        orphans[kind] = [r["identity"] for r in rows if r["identity"].strip().casefold() not in linked]
     for subscription in subscriptions:
         subscription["namespace"] = namespace
     return {
         "format_version": "1.0",
-        "computer": os.environ.get("COMPUTERNAME", "unknown"),
+        "computer": os.environ.get("COMPUTERNAME"),
         "namespace": namespace,
         "collection_started_at": started_at,
         "collection_finished_at": datetime.now(timezone.utc).isoformat(),
+        "orphan_identities": orphans,
         "filters": filters,
         "consumers": consumers,
         "bindings": bindings,
@@ -298,4 +338,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
     raise SystemExit(main())

@@ -1,0 +1,17 @@
+﻿subscription_id,label,predicted_alert,outcome,expected_rule_ids,predicted_rule_ids,data_status,normalization_status,detector_status,unanalysed_forms
+S002,suspicious,True,TP,"[""R03""]","[""R03""]",complete,ok,ok,[]
+S004,benign,False,TN,[],[],complete,ok,ok,"[{""field"": ""consumer.command_line"", ""reason"": ""Nội dung PowerShell -Command là script động, không được phân tích R03."", ""rule_id"": ""R03""}]"
+S005,benign,False,TN,[],[],complete,ok,ok,"[{""field"": ""consumer.script_text"", ""rule_id"": ""R03"", ""reason"": ""R03 không suy ra đích thực thi từ consumer.script_text hoặc script động.""}]"
+S007,suspicious,True,TP,"[""R02""]","[""R02""]",complete,ok,ok,"[{""field"": ""consumer.command_line"", ""reason"": ""Nội dung PowerShell -Command là script động, không được phân tích R03."", ""rule_id"": ""R03""}]"
+S008,suspicious,True,TP,"[""R02""]","[""R02""]",complete,ok,ok,"[{""field"": ""consumer.command_line"", ""reason"": ""Nội dung PowerShell -Command là script động, không được phân tích R03."", ""rule_id"": ""R03""}]"
+S009,suspicious,True,TP,"[""R01""]","[""R01""]",complete,ok,ok,[]
+S010,benign,False,TN,[],[],complete,ok,ok,[]
+S011,benign,False,TN,[],[],complete,ok,ok,[]
+S012,benign,False,TN,[],[],complete,ok,ok,[]
+S014,benign,False,TN,[],[],complete,ok,ok,[]
+S015,benign,False,TN,[],[],complete,ok,ok,"[{""field"": ""consumer.command_line"", ""reason"": ""Nội dung PowerShell -Command là script động, không được phân tích R03."", ""rule_id"": ""R03""}]"
+S016,suspicious,True,TP,"[""R01""]","[""R01""]",complete,ok,ok,[]
+S019,suspicious,True,TP,"[""R04""]","[""R04""]",complete,ok,ok,"[{""field"": ""consumer.script_text"", ""rule_id"": ""R03"", ""reason"": ""R03 không suy ra đích thực thi từ consumer.script_text hoặc script động.""}]"
+S021,suspicious,True,TP,"[""R03""]","[""R03""]",complete,ok,ok,[]
+S022,benign,False,TN,[],[],complete,ok,ok,[]
+S024,suspicious,True,TP,"[""R04""]","[""R04""]",complete,ok,ok,"[{""field"": ""consumer.script_text"", ""rule_id"": ""R03"", ""reason"": ""R03 không suy ra đích thực thi từ consumer.script_text hoặc script động.""}]"
