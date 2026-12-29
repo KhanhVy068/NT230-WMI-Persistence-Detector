@@ -1,6 +1,6 @@
 
 param(
-    [ValidateSet("P01", "P02", "P03")]
+    [ValidateSet("P01", "P02", "P03", "P04", "P05", "P05B", "B02", "B03")]
     [string]$ScenarioId = "P01"
 )
 
@@ -33,6 +33,11 @@ Write-Host "Marker: $($Config.marker_path)"
 Write-Host "Generator: $GeneratorPath"
 
 Write-Host "Configuration loaded successfully."
+
+# The registry key watched by P04 must exist before the subscription is created
+if ($ScenarioId -eq "P04" -and -not (Test-Path "HKLM:\SOFTWARE\WMI_Lab")) {
+    New-Item -Path "HKLM:\SOFTWARE\WMI_Lab" | Out-Null
+}
 
 # Run PoC Generator
 Write-Host "=== Running PoC Generator ==="
@@ -128,10 +133,34 @@ switch ($ScenarioId) {
     "P03" {
         Start-Process "C:\Windows\System32\notepad.exe"
     }
+
+    # P04 watches a dedicated lab key, so only this value change triggers it
+    "P04" {
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\WMI_Lab" -Name "LastRun" -Value (Get-Date).ToString("o")
+    }
+
+    { $_ -in "P05", "P05B" } {
+        Start-Process "C:\Windows\System32\notepad.exe"
+    }
+
+    "B02" {
+        Stop-Service -Name "Spooler" -Force
+    }
+
+    "B03" {
+        Start-Process "C:\Windows\System32\mmc.exe"
+    }
 }
 
+
 # Allow WMI to process the event
-Start-Sleep -Seconds 5
+$WaitSeconds = if ($Config.wait_seconds) { [int]$Config.wait_seconds } else { 5 }
+Write-Host "Waiting $WaitSeconds seconds..."
+Start-Sleep -Seconds $WaitSeconds
+
+if ($ScenarioId -eq "B02") {
+    Start-Service -Name "Spooler"
+}
 
 # Count matching markers after the test
 $AfterCount = 0

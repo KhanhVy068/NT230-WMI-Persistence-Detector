@@ -1,0 +1,14 @@
+{
+  "scenario_id": "B03",
+  "description": "Benign control: log when Microsoft Management Console is opened",
+  "namespace": "root\\subscription",
+  "event_namespace": "root\\cimv2",
+  "filter_name": "WMI_Lab_Filter_B03",
+  "consumer_name": "WMI_Lab_Consumer_B03",
+  "consumer_type": "LogFileEventConsumer",
+  "query_language": "WQL",
+  "query": "SELECT * FROM Win32_ProcessStartTrace WHERE ProcessName = 'mmc.exe'",
+  "marker_path": "results\\wmi_b03.log",
+  "marker_text": "ADMIN_AUDIT_MMC_STARTED",
+  "wait_seconds": 5
+}
