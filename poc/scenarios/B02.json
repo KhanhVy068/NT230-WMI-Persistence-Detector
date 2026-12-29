@@ -1,0 +1,14 @@
+{
+  "scenario_id": "B02",
+  "description": "Benign control: log Print Spooler service state changes",
+  "namespace": "root\\subscription",
+  "event_namespace": "root\\cimv2",
+  "filter_name": "WMI_Lab_Filter_B02",
+  "consumer_name": "WMI_Lab_Consumer_B02",
+  "consumer_type": "LogFileEventConsumer",
+  "query_language": "WQL",
+  "query": "SELECT * FROM __InstanceModificationEvent WITHIN 30 WHERE TargetInstance ISA 'Win32_Service' AND TargetInstance.Name = 'Spooler' AND TargetInstance.State <> PreviousInstance.State",
+  "marker_path": "results\\wmi_b02.log",
+  "marker_text": "ADMIN_AUDIT_SPOOLER_CHANGED",
+  "wait_seconds": 70
+}

@@ -56,6 +56,21 @@ Với P03, nguồn sự kiện (*Event Source*) là **`WMI-Lab-Test`**, mã sự
 
 **Lưu ý:** P01 và P03 cùng theo dõi việc khởi chạy Notepad, nên khi mở Notepad cả hai Consumer có thể được kích hoạt. Cần phân biệt các kịch bản bằng tên Consumer và marker.
 
+### 4.1. Kịch bản bổ sung
+
+| Kịch bản | Thay đổi | Điều kiện kích hoạt | Marker (trong `results\`) |
+|---|---|---|---|
+| **P04** | Event namespace `root\default` | Đổi một giá trị trong khóa `HKLM\SOFTWARE\WMI_Lab` | `wmi_p04.log`: `WMI_P04_SUCCESS` |
+| **P05** | Độ trễ, truy vấn lặp mỗi 5 giây | Mở Notepad | `wmi_p05.log`: `WMI_P05_SUCCESS` |
+| **P05B** | Độ trễ, truy vấn lặp mỗi 10 giây | Mở Notepad | `wmi_p05b.log`: `WMI_P05B_SUCCESS` |
+| **B02** | Đối chứng: theo dõi dịch vụ in | Dừng dịch vụ Spooler, script tự bật lại | `wmi_b02.log`: `ADMIN_AUDIT_SPOOLER_CHANGED` |
+| **B03** | Đối chứng: theo dõi MMC | Mở `mmc.exe` | `wmi_b03.log`: `ADMIN_AUDIT_MMC_STARTED` |
+
+B01 là đăng ký `SCM Event Log Filter` có sẵn của Windows, không cần tạo và không được xóa.
+P04 đổi namespace **nghe sự kiện**; Filter, Consumer và Binding vẫn nằm trong `root\subscription`.
+
+`automation/export_subscriptions.ps1` xuất các đăng ký hiện có ra `results/vm_subscriptions.json` để đưa vào Offline Scan. Script chỉ đọc.
+
 ## 5. Chuẩn bị trước khi chạy
 
 ### 5.1. Mở PowerShell trong máy ảo

@@ -1,6 +1,6 @@
 
 param(
-    [ValidateSet("P01", "P02", "P03")]
+    [ValidateSet("P01", "P02", "P03", "P04", "P05", "P05B", "B02", "B03")]
     [string]$ScenarioId = "P01",
 
     [switch]$Execute

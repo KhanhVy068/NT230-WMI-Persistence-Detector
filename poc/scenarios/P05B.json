@@ -1,0 +1,14 @@
+{
+  "scenario_id": "P05B",
+  "description": "WMI Persistence PoC with longer trigger delay (polling every 10 seconds)",
+  "namespace": "root\\subscription",
+  "event_namespace": "root\\cimv2",
+  "filter_name": "WMI_Lab_Filter_P05B",
+  "consumer_name": "WMI_Lab_Consumer_P05B",
+  "consumer_type": "LogFileEventConsumer",
+  "query_language": "WQL",
+  "query": "SELECT * FROM __InstanceCreationEvent WITHIN 10 WHERE TargetInstance ISA 'Win32_Process' AND TargetInstance.Name = 'notepad.exe'",
+  "marker_path": "results\\wmi_p05b.log",
+  "marker_text": "WMI_P05B_SUCCESS",
+  "wait_seconds": 30
+}
